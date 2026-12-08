@@ -144,19 +144,27 @@ export function SectionHead({eyebrow, title, desc, num}: {eyebrow: string; title
 
 /** 텍스트가 한 글자씩 떠오르는 제목 */
 export function SplitText({text, className, delay = 0}: {text: string; className?: string; delay?: number}) {
+  let n = 0;
   return (
     <span className={className} aria-label={text}>
-      {Array.from(text).map((ch, i) => (
-        <motion.span
-          key={i}
-          aria-hidden
-          className="inline-block whitespace-pre"
-          initial={{opacity: 0, y: '0.6em', rotateX: -80}}
-          animate={{opacity: 1, y: 0, rotateX: 0}}
-          transition={{delay: delay + i * 0.035, duration: 0.7, ease: [0.22, 1, 0.36, 1]}}
-        >
-          {ch}
-        </motion.span>
+      {text.split(' ').map((word, w) => (
+        <span key={w} className="inline-block whitespace-nowrap" aria-hidden>
+          {Array.from(word).map((ch, i) => {
+            const k = n++;
+            return (
+              <motion.span
+                key={i}
+                className="inline-block"
+                initial={{opacity: 0, y: '0.6em', rotateX: -80}}
+                animate={{opacity: 1, y: 0, rotateX: 0}}
+                transition={{delay: delay + k * 0.035, duration: 0.7, ease: [0.22, 1, 0.36, 1]}}
+              >
+                {ch}
+              </motion.span>
+            );
+          })}
+          {w < text.split(' ').length - 1 && <span className="inline-block">&nbsp;</span>}
+        </span>
       ))}
     </span>
   );
@@ -202,5 +210,29 @@ export function Magnetic({children, className}: {children: React.ReactNode; clas
     >
       {children}
     </motion.div>
+  );
+}
+
+/** 사진 확대 보기: 누른 사진이 그 자리에서 화면 가득 커짐 */
+export function Lightbox({src, caption, onClose}: {src: string | null; caption?: string; onClose: () => void}) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    if (!src) return;
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [src, onClose]);
+  if (!mounted) return null;
+  return createPortal(
+    <AnimatePresence>
+      {src && (
+        <motion.div className="fixed inset-0 z-[150] grid cursor-zoom-out place-items-center bg-[#231f1e]/85 p-4 backdrop-blur" onClick={onClose} initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}}>
+          <motion.img layoutId={src} src={src} alt={caption ?? ''} className="max-h-[86vh] max-w-full rounded-2xl shadow-2xl" />
+          {caption && <motion.p initial={{opacity: 0, y: 10}} animate={{opacity: 1, y: 0}} className="absolute bottom-6 rounded-full bg-[#231f1e] px-4 py-2 text-sm text-[#f5f0e8]">{caption}</motion.p>}
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body,
   );
 }

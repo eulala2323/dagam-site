@@ -66,7 +66,7 @@ function Hero({onPick}: {onPick: (o: OperationOption) => void}) {
 
       <Reveal className="mt-14">
         <div className="card-surface relative p-5 md:p-10">
-          <div className="grid grid-cols-[70px_repeat(3,1fr)] gap-2 md:grid-cols-[120px_repeat(3,1fr)] md:gap-4">
+          <div className="grid grid-cols-[52px_repeat(3,minmax(0,1fr))] gap-1.5 md:grid-cols-[120px_repeat(3,1fr)] md:gap-4">
             <div />
             {['카페 판매 없음', '카페 수익사업 · 수익허가', '카페는 월간 협력 팝업'].map((t) => (
               <div key={t} className="pb-2 text-center text-xs font-semibold text-muted md:text-sm">{t}</div>
@@ -76,7 +76,7 @@ function Hero({onPick}: {onPick: (o: OperationOption) => void}) {
                 {[0, 1, 2].map((col) => {
                   const o = OPTIONS.find((x) => ys[x.matrix.operator] === ys[row] && xs[x.matrix.cafe] === col);
                   return (
-                    <div key={col} className="relative grid min-h-[120px] place-items-center rounded-2xl border border-dashed border-line md:min-h-[150px]">
+                    <div key={col} className="relative grid min-h-[90px] min-w-0 place-items-center rounded-2xl border border-dashed border-line md:min-h-[150px]">
                       {o && (
                         <motion.button
                           layoutId={`dot-${o.id}`}
@@ -87,13 +87,13 @@ function Hero({onPick}: {onPick: (o: OperationOption) => void}) {
                           transition={{type: 'spring', stiffness: 180, damping: 12, delay: 0.2 + o.id * 0.12}}
                           whileHover={{scale: 1.12}}
                           whileTap={{scale: 0.9}}
-                          className="relative grid size-24 place-items-center rounded-full text-white shadow-xl md:size-32"
+                          className="relative grid size-16 place-items-center rounded-full text-white shadow-xl sm:size-24 md:size-32"
                           style={{background: OPTION_COLORS[o.id]}}
                         >
                           <span className="absolute inset-0 animate-ping rounded-full opacity-20" style={{background: OPTION_COLORS[o.id]}} />
                           <span className="relative text-center leading-tight">
-                            <span className="block text-2xl font-bold md:text-3xl">{o.id}안</span>
-                            <span className="text-xs md:text-sm">{o.short}</span>
+                            <span className="block text-lg font-bold sm:text-2xl md:text-3xl">{o.id}안</span>
+                            <span className="text-[10px] sm:text-xs md:text-sm">{o.short}</span>
                           </span>
                         </motion.button>
                       )}
@@ -317,7 +317,7 @@ function Priority({onPick}: {onPick: (o: OperationOption) => void}) {
             </motion.button>
           ))}
         </div>
-        <div className="relative grid min-h-[320px] place-items-center">
+        <div className="relative grid min-h-[320px] place-items-center overflow-hidden">
           {OPTIONS.map((o, i) => {
             const active = o.id === cur.option;
             const ang = (i / 4) * Math.PI * 2 + Math.PI / 4;
@@ -558,7 +558,7 @@ function Fairness() {
 /* ---------- 추진 로드맵 ---------- */
 function Roadmap() {
   const pts = ROADMAP.filter((r) => r.index !== null);
-  const W = 800, H = 220, pad = 40;
+  const W = 800, H = 220, pad = 50;
   const x = (i: number) => pad + (i / (ROADMAP.length - 1)) * (W - pad * 2);
   const y = (v: number) => H - 30 - ((v - 80) / (180 - 80)) * (H - 60);
   const d = pts.map((p, i) => `${i ? 'L' : 'M'} ${x(ROADMAP.indexOf(p))} ${y(p.index!)}`).join(' ');
@@ -569,10 +569,10 @@ function Roadmap() {
       <Reveal>
         <div className="card-surface p-5 md:p-8">
           <svg viewBox={`0 0 ${W} ${H}`} className="w-full">
-            {[100, 120, 144, 172.8].map((v) => (
+            {[100, 120, 144, 173].map((v) => (
               <g key={v}>
                 <line x1={pad} x2={W - pad} y1={y(v)} y2={y(v)} stroke="#e3dacd" strokeDasharray="3 5" />
-                <text x={W - pad + 4} y={y(v) + 4} fontSize={11} fill="#6b625b">{v}</text>
+                <text x={W - pad + 6} y={y(v) + 4} fontSize={11} fill="#6b625b">{v}</text>
               </g>
             ))}
             <motion.path d={`${d} L ${x(4)} ${H - 30} L ${x(1)} ${H - 30} Z`} fill="#2F78A814" initial={{opacity: 0}} whileInView={{opacity: 1}} viewport={{once: true}} transition={{delay: 1.2}} />

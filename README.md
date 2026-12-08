@@ -1,36 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 다감 — 부록 · 운영형태 발표 사이트
 
-## Getting Started
+웰니스 학습라운지 다감 본운영 매뉴얼(부록 1 ~ 5)과 운영형태 1 ~ 4안을 발표용 인터랙티브 사이트로 정리한 것.
 
-First, run the development server:
+- 배포: https://dagam-site.vercel.app (main에 푸시하면 Vercel이 자동 배포)
+- 스택: Next.js 16 · React 19 · Astryx(Meta 디자인 시스템) · Motion · Recharts · Tailwind
+- 발표: 키보드 ← → 로 화면 이동, F 전체화면
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 구조
+- `src/app/page.tsx` 메인(8개 감각 공간 궤도, 확대 전환 입구 카드)
+- `src/app/operation` 운영형태 1 ~ 4안
+- `src/app/appendix` 부록 목록, `appendix/1` ~ `appendix/5` 각 부록
+- `src/data/*.ts` 보고서에서 옮긴 내용(문구 · 수치 수정은 여기서)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 로컬 실행
+npm install && npm run dev

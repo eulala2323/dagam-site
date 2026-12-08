@@ -27,13 +27,13 @@ export function Landing() {
             <Orbit onPick={setOpen} onHover={setHover} paused={!!hover} />
           </motion.div>
           <div className="pointer-events-none relative z-10 text-center">
-            <motion.p initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.2}} className="eyebrow">
+            <motion.p initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.2}} className="eyebrow mx-auto max-w-[200px] sm:max-w-none">
               웰니스 학습라운지 · 본운영 매뉴얼
             </motion.p>
             <h1 className="h-display mt-4 text-[22vw] leading-none md:text-[11rem]">
               <SplitText text="다감" delay={0.3} />
             </h1>
-            <motion.p initial={{opacity: 0, y: 10}} animate={{opacity: 1, y: 0}} transition={{delay: 0.9}} className="mt-4 text-lg text-muted md:text-2xl">
+            <motion.p initial={{opacity: 0, y: 10}} animate={{opacity: 1, y: 0}} transition={{delay: 0.9}} className="mx-auto mt-4 max-w-[230px] text-base text-muted sm:max-w-none md:text-2xl">
               오감을 넘어 다감으로, 다시 감각하는 삶
             </motion.p>
             <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 1.2}} className="mt-6 h-6">
@@ -42,7 +42,7 @@ export function Landing() {
                   {hover.name} · {hover.sense}
                 </motion.span>
               ) : (
-                <span className="inline-flex items-center gap-2 text-sm text-muted">
+                <span className="inline-flex max-w-[230px] items-center gap-2 text-xs text-muted sm:max-w-none sm:text-sm">
                   <MousePointerClick size={15} /> 주위를 도는 8개 감각 공간을 눌러 보세요
                 </span>
               )}
@@ -125,7 +125,7 @@ export function Landing() {
 }
 
 function Orbit({onPick, onHover, paused}: {onPick: (s: Space) => void; onHover: (s: Space | null) => void; paused: boolean}) {
-  const R = 'min(40vw, 330px)';
+  const R = 'min(43vw, 330px)';
   return (
     <div className="relative size-[min(92vw,760px)]">
       {[1, 0.78, 0.56].map((k, i) => (
@@ -153,7 +153,7 @@ function Orbit({onPick, onHover, paused}: {onPick: (s: Space) => void; onHover: 
               <div style={{animation: 'spin-slow 60s linear infinite reverse', animationPlayState: paused ? 'paused' : 'running'}}>
                 <motion.button
                   aria-label={`${s.name} 보기`}
-                  className="relative -ml-[44px] -mt-[44px] block size-[88px] overflow-hidden rounded-full shadow-lg ring-4 ring-cream md:-ml-[56px] md:-mt-[56px] md:size-[112px]"
+                  className="relative -ml-[26px] -mt-[26px] block size-[52px] overflow-hidden rounded-full shadow-lg ring-2 ring-cream sm:-ml-[44px] sm:-mt-[44px] sm:size-[88px] sm:ring-4 md:-ml-[56px] md:-mt-[56px] md:size-[112px]"
                   initial={{scale: 0, opacity: 0}}
                   animate={{scale: 1, opacity: 1}}
                   transition={{delay: 0.5 + i * 0.08, type: 'spring', stiffness: 200, damping: 14}}
