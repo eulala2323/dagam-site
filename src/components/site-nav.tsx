@@ -69,16 +69,16 @@ export function SiteNav({back, title, color = '#231F1E'}: {back?: string; title?
                 whileHover={{x: -3}}
                 whileTap={{scale: 0.9}}
                 onClick={() => zoomOut(back)}
-                className="flex items-center gap-2 rounded-full border border-line bg-paper/80 px-3 py-2 text-sm backdrop-blur-md"
+                className="flex items-center gap-2 rounded-full border border-line bg-paper/80 px-3 py-2 text-sm"
               >
                 <ArrowLeft size={16} /> 뒤로
               </motion.button>
             ) : (
-              <span className="rounded-full border border-line bg-paper/80 px-3 py-2 text-sm font-bold backdrop-blur-md">다감</span>
+              <span className="rounded-full border border-line bg-paper/80 px-3 py-2 text-sm font-bold">다감</span>
             )}
             {title && <span className="hidden rounded-full bg-ink px-3 py-2 text-sm font-semibold text-cream md:inline">{title}</span>}
           </div>
-          <div className="flex items-center gap-1 rounded-full border border-line bg-paper/80 p-1 backdrop-blur-md">
+          <div className="flex items-center gap-1 rounded-full border border-line bg-paper/80 p-1">
             <button aria-label="이전 화면" onClick={() => go(-1)} disabled={idx <= 0} className="grid size-8 place-items-center rounded-full transition hover:bg-line disabled:opacity-30">
               <ChevronLeft size={16} />
             </button>

@@ -30,10 +30,10 @@ function Kpis() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         {RESULT_KPIS.map((k, i) => (
           <Reveal key={k.label} delay={i * 0.07}>
-            <motion.div whileHover={{y: -6, scale: 1.02}} className={`h-full rounded-3xl p-6 ${i === 3 ? 'bg-o3 text-white' : 'card-surface'}`}>
-              <p className={`text-sm ${i === 3 ? 'text-white/90' : 'text-muted'}`}>{k.label}</p>
+            <motion.div whileHover={{y: -6, scale: 1.02}} className={`h-full rounded-xl p-6 ${i === 3 ? 'bg-o3 text-white' : 'card-surface'}`}>
+              <p className={`text-sm ${i === 3 ? 'text-white' : 'text-muted'}`}>{k.label}</p>
               <CountUp value={k.value} decimals={k.decimals ?? 0} suffix={k.suffix} className="mt-2 block text-4xl font-bold tracking-tight md:text-5xl" />
-              <p className={`mt-2 text-xs ${i === 3 ? 'text-white/90' : 'text-muted'}`}>{k.note}</p>
+              <p className={`mt-2 text-xs ${i === 3 ? 'text-white' : 'text-muted'}`}>{k.note}</p>
             </motion.div>
           </Reveal>
         ))}
@@ -303,10 +303,10 @@ function Seminars() {
       <div className="grid gap-4 md:grid-cols-4">
         {SEMINARS.map((s, i) => (
           <Reveal key={s.who} delay={i * 0.08}>
-            <motion.div whileHover={{rotate: i % 2 ? 2 : -2, y: -8}} className="h-full rounded-3xl bg-ink p-6 text-cream">
-              <p className="text-xs text-cream/60">{s.date}</p>
+            <motion.div whileHover={{rotate: i % 2 ? 2 : -2, y: -8}} className="h-full rounded-xl bg-ink p-6 text-cream">
+              <p className="text-xs text-cream/80">{s.date}</p>
               <p className="mt-6 text-xl font-bold leading-snug">{s.topic}</p>
-              <p className="mt-4 text-sm text-coral">{s.who}</p>
+              <p className="mt-4 text-sm font-semibold text-[#F0A08C]">{s.who}</p>
             </motion.div>
           </Reveal>
         ))}

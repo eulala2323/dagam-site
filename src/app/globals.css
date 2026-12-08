@@ -1,3 +1,4 @@
+/* Hallmark · custom · palette from the printed 다감 space cards (paper, slate, sage, coral, cocoa) · critique: editorial report, ruled sections, no eyebrows */
 @layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
 
 @import '@astryxdesign/theme-neutral/fonts.css';
@@ -26,7 +27,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; overflow-x: clip; }
+  html { scroll-behavior: smooth; overflow-x: clip; color-scheme: light; }
   body { overflow-x: clip; }
   body {
     background: var(--color-cream);
@@ -35,21 +36,23 @@
     word-break: keep-all;
     -webkit-font-smoothing: antialiased;
   }
-  ::selection { background: #B3533F44; }
+  ::selection { background: var(--color-line); }
+  :focus-visible { outline: 3px solid var(--color-o1); outline-offset: 3px; transition: none; }
+  button:active, a:active { opacity: .85; }
 }
 
 @layer components {
+  /* Astryx 테마가 모든 <p>를 기본 글자색(검정)으로 칠해서, 색 배경 위 문단이 부모의 흰 글씨를 물려받지 못했음 → 부모 색을 따르게 함 */
+  :where(p) { color: inherit; font-family: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; }
+  :where(h1, h2, h3, h4, h5, h6, li, dt, dd, blockquote, small) { color: inherit; font-family: inherit; }
   .grain::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .35;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .section { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
-  .eyebrow { @apply text-xs font-semibold tracking-[0.22em] uppercase text-muted; }
+  .eyebrow { @apply text-sm text-muted; }
   .h-display { @apply font-bold tracking-tight leading-[1.05]; }
-  .card-surface { @apply rounded-3xl bg-paper border border-line shadow-[0_1px_0_#fff_inset,0_20px_40px_-28px_#4a3a2a55]; }
-  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-sm; }
-  .shine { background: linear-gradient(110deg, transparent 30%, #ffffff88 50%, transparent 70%); background-size: 250% 100%; animation: shine 3.5s linear infinite; }
-  @keyframes shine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+  .card-surface { @apply rounded-xl bg-paper border border-line; }
   @keyframes spin-slow { to { transform: rotate(360deg); } }
   @keyframes dash { to { stroke-dashoffset: -40; } }
   .flow-dash { stroke-dasharray: 6 8; animation: dash 1.2s linear infinite; }

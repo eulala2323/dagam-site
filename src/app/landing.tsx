@@ -2,11 +2,10 @@
 
 import {motion, useScroll, useTransform} from 'motion/react';
 import {useState} from 'react';
-import {ArrowUpRight, BookOpen, Building2, MousePointerClick} from 'lucide-react';
-import {Badge} from '@astryxdesign/core/Badge';
+import {ArrowUpRight, BookOpen, Building2} from 'lucide-react';
 import {SPACES, type Space} from '@/data/appendix';
 import {PageEnter, ZoomLink} from '@/components/transition';
-import {CountUp, Magnetic, Marquee, Modal, Reveal, SplitText, TiltCard} from '@/components/ui';
+import {CountUp, Modal, Reveal, SplitText, TiltCard} from '@/components/ui';
 import {SpaceDetail} from '@/components/space-card';
 import {Footer, SiteNav} from '@/components/site-nav';
 
@@ -27,34 +26,19 @@ export function Landing() {
             <Orbit onPick={setOpen} onHover={setHover} paused={!!hover} />
           </motion.div>
           <div className="pointer-events-none relative z-10 text-center">
-            <motion.p initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 0.2}} className="eyebrow mx-auto max-w-[200px] sm:max-w-none">
-              웰니스 학습라운지 · 본운영 매뉴얼
-            </motion.p>
-            <h1 className="h-display mt-4 text-[22vw] leading-none md:text-[11rem]">
+            <h1 className="h-display text-[22vw] leading-none md:text-[11rem]">
               <SplitText text="다감" delay={0.3} />
             </h1>
             <motion.p initial={{opacity: 0, y: 10}} animate={{opacity: 1, y: 0}} transition={{delay: 0.9}} className="mx-auto mt-4 max-w-[230px] text-base text-muted sm:max-w-none md:text-2xl">
               오감을 넘어 다감으로, 다시 감각하는 삶
             </motion.p>
-            <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 1.2}} className="mt-6 h-6">
-              {hover ? (
-                <motion.span key={hover.id} initial={{opacity: 0, y: 6}} animate={{opacity: 1, y: 0}} className="text-base font-semibold" style={{color: hover.color}}>
-                  {hover.name} · {hover.sense}
-                </motion.span>
-              ) : (
-                <span className="inline-flex max-w-[230px] items-center gap-2 text-xs text-muted sm:max-w-none sm:text-sm">
-                  <MousePointerClick size={15} /> 주위를 도는 8개 감각 공간을 눌러 보세요
-                </span>
-              )}
+            <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 1.1}} className="pointer-events-auto mt-8 flex flex-wrap justify-center gap-3 text-sm">
+              <ZoomLink href="/operation" color="#2F78A8" className="rounded-md bg-ink px-4 py-2.5 font-semibold text-cream">운영형태 보기</ZoomLink>
+              <ZoomLink href="/appendix" color="#B5432C" className="rounded-md border border-ink px-4 py-2.5 font-semibold">부록 보기</ZoomLink>
             </motion.div>
+            <p className="mt-5 h-5 text-sm" style={{color: hover?.color}}>{hover ? `${hover.name} · ${hover.sense}` : ''}</p>
           </div>
-          <motion.div
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs text-muted"
-            animate={{y: [0, 8, 0]}}
-            transition={{repeat: Infinity, duration: 2}}
-          >
-            아래로 스크롤
-          </motion.div>
+          <p className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs text-muted">둘레의 원을 누르면 공간 카드가 열립니다</p>
         </section>
 
         {/* ENTRY CARDS */}
@@ -86,7 +70,7 @@ export function Landing() {
         {/* NUMBERS */}
         <section className="section relative z-10 pb-20">
           <Reveal>
-            <div className="card-surface grid grid-cols-2 gap-y-8 p-8 md:grid-cols-4 md:p-10">
+            <div className="grid grid-cols-2 gap-y-8 border-y border-ink/20 py-8 md:grid-cols-4">
               {[
                 {v: 453, s: '회', l: '시범운영 4주 운영 회차'},
                 {v: 1089, s: '명', l: '예약 승인 인원'},
@@ -103,17 +87,9 @@ export function Landing() {
           </Reveal>
         </section>
 
-        <Marquee className="relative z-10 border-y border-line py-6" items={SPACES.map((s) => `${s.name} · ${s.sense}`)} />
 
-        <section className="section relative z-10 py-24 text-center">
-          <Reveal>
-            <p className="eyebrow">발표 안내</p>
-            <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed md:text-2xl">
-              키보드 <kbd className="rounded border border-line bg-paper px-2">→</kbd> 로 다음 화면,{' '}
-              <kbd className="rounded border border-line bg-paper px-2">←</kbd> 로 이전 화면,{' '}
-              <kbd className="rounded border border-line bg-paper px-2">F</kbd> 로 전체화면
-            </p>
-          </Reveal>
+        <section className="section relative z-10 pb-16">
+          <p className="text-sm text-muted">발표할 때는 키보드 → 로 다음 화면, ← 로 이전 화면, F 로 전체화면</p>
         </section>
         <Footer />
       </PageEnter>
@@ -180,31 +156,28 @@ function Entry({href, color, icon, kicker, title, body, chips, img}: {
   return (
     <Reveal>
       <ZoomLink href={href} color={color} className="block" label={title}>
-        <TiltCard className="group relative overflow-hidden rounded-[32px] p-8 text-white shadow-[0_40px_80px_-40px_#231f1e88] md:p-10" style={{background: color}} max={7}>
+        <TiltCard className="group relative overflow-hidden rounded-xl p-8 text-white md:p-10" style={{background: color}} max={7}>
           <motion.img
             src={img}
             alt=""
-            className="absolute -right-16 -top-16 size-72 rounded-full object-cover opacity-30 mix-blend-luminosity transition duration-700 group-hover:scale-125 group-hover:rotate-12 group-hover:opacity-60"
+            className="absolute -right-12 -top-12 size-44 rounded-full object-cover opacity-90 transition duration-700 group-hover:scale-110 group-hover:rotate-12 max-md:hidden"
           />
           <div className="relative" style={{transform: 'translateZ(40px)'}}>
             <div className="flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-2xl bg-white/20 backdrop-blur">{icon}</span>
-              <span className="text-sm text-white/90">{kicker}</span>
+              <span aria-hidden>{icon}</span>
+              <span className="text-sm text-white">{kicker}</span>
             </div>
             <h2 className="mt-10 text-4xl font-bold tracking-tight md:text-5xl">{title}</h2>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/85">{body}</p>
+            <p className="mt-4 max-w-[19rem] text-[15px] leading-relaxed text-white">{body}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {chips.map((c) => (
-                <span key={c} className="rounded-full bg-white/15 px-3 py-1 text-xs backdrop-blur">{c}</span>
+                <span key={c} className="rounded-md border border-white/50 px-3 py-1 text-xs">{c}</span>
               ))}
             </div>
-            <Magnetic className="mt-8 inline-block">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold" style={{color}}>
-                들어가기 <ArrowUpRight size={16} className="transition group-hover:rotate-45" />
-              </span>
-            </Magnetic>
+            <span className="mt-8 inline-flex items-center gap-2 border-b border-white pb-1 text-sm font-semibold">
+              열어 보기 <ArrowUpRight size={16} aria-hidden className="transition group-hover:rotate-45" />
+            </span>
           </div>
-          <div className="absolute right-6 top-6 hidden md:block"><Badge label="클릭하면 확대" variant="neutral" /></div>
         </TiltCard>
       </ZoomLink>
     </Reveal>

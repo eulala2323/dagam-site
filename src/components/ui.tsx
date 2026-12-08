@@ -39,15 +39,12 @@ export function CountUp({value, decimals = 0, suffix = '', className}: {value: n
 }
 
 /** 마우스를 따라 기울어지고 빛이 따라오는 3D 카드 */
-export function TiltCard({children, className, style, max = 10}: {children: React.ReactNode; className?: string; style?: React.CSSProperties; max?: number}) {
+export function TiltCard({children, className, style, max = 4}: {children: React.ReactNode; className?: string; style?: React.CSSProperties; max?: number}) {
   const ref = useRef<HTMLDivElement>(null);
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const rx = useSpring(useTransform(my, [0, 1], [max, -max]), {stiffness: 200, damping: 18});
   const ry = useSpring(useTransform(mx, [0, 1], [-max, max]), {stiffness: 200, damping: 18});
-  const gx = useTransform(mx, (v) => `${v * 100}%`);
-  const gy = useTransform(my, (v) => `${v * 100}%`);
-  const bg = useTransform([gx, gy] as never, ([x, y]: string[]) => `radial-gradient(420px circle at ${x} ${y}, #ffffff55, transparent 45%)`);
   return (
     <motion.div
       ref={ref}
@@ -65,13 +62,12 @@ export function TiltCard({children, className, style, max = 10}: {children: Reac
       whileTap={{scale: 0.97}}
     >
       {children}
-      <motion.div className="pointer-events-none absolute inset-0 rounded-[inherit]" style={{background: bg}} />
     </motion.div>
   );
 }
 
 /** 팝업: 화면 중앙에서 튀어나오며 뒤 배경은 흐려짐. layoutId를 주면 누른 카드에서 그대로 커짐 */
-export function Modal({open, onClose, children, layoutId, accent = '#231F1E', wide}: {
+export function Modal({open, onClose, children, layoutId, accent = 'var(--color-ink)', wide}: {
   open: boolean; onClose: () => void; children: React.ReactNode; layoutId?: string; accent?: string; wide?: boolean;
 }) {
   const [mounted, setMounted] = useState(false);
@@ -92,7 +88,7 @@ export function Modal({open, onClose, children, layoutId, accent = '#231F1E', wi
       {open && (
         <motion.div className="fixed inset-0 z-[150] flex items-center justify-center p-3 md:p-8" initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}}>
           <motion.div
-            className="absolute inset-0 bg-[#231f1e]/45 backdrop-blur-md"
+            className="absolute inset-0 bg-ink/45"
             onClick={onClose}
             initial={{opacity: 0}}
             animate={{opacity: 1}}
@@ -102,7 +98,7 @@ export function Modal({open, onClose, children, layoutId, accent = '#231F1E', wi
             layoutId={layoutId}
             role="dialog"
             aria-modal
-            className={`relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-[28px] bg-paper shadow-2xl ${wide ? 'max-w-5xl' : 'max-w-3xl'}`}
+            className={`relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-xl bg-paper shadow-2xl ${wide ? 'max-w-5xl' : 'max-w-3xl'}`}
             initial={layoutId ? undefined : {scale: 0.7, opacity: 0, y: 40, rotateX: 18}}
             animate={layoutId ? undefined : {scale: 1, opacity: 1, y: 0, rotateX: 0}}
             exit={layoutId ? undefined : {scale: 0.85, opacity: 0, y: 30}}
@@ -128,44 +124,30 @@ export function Modal({open, onClose, children, layoutId, accent = '#231F1E', wi
   );
 }
 
-export function SectionHead({eyebrow, title, desc, num}: {eyebrow: string; title: React.ReactNode; desc?: React.ReactNode; num?: string}) {
+export function SectionHead({eyebrow, title, desc}: {eyebrow: string; title: React.ReactNode; desc?: React.ReactNode; num?: string}) {
   return (
-    <Reveal className="mb-10 md:mb-14">
-      <div className="flex items-center gap-3">
-        {num && <span className="font-mono text-sm text-muted">{num}</span>}
-        <span className="h-px w-10 bg-ink/30" />
-        <span className="eyebrow">{eyebrow}</span>
+    <Reveal className="mb-10 grid gap-3 border-t border-ink/20 pt-5 md:mb-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] md:gap-10">
+      <p className="text-sm leading-relaxed text-muted">{eyebrow}</p>
+      <div>
+        <h2 className="text-3xl font-bold leading-tight md:text-[2.6rem]">{title}</h2>
+        {desc && <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-[17px]">{desc}</p>}
       </div>
-      <h2 className="h-display mt-4 text-3xl md:text-5xl">{title}</h2>
-      {desc && <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted md:text-lg">{desc}</p>}
     </Reveal>
   );
 }
 
 /** 텍스트가 한 글자씩 떠오르는 제목 */
 export function SplitText({text, className, delay = 0}: {text: string; className?: string; delay?: number}) {
-  let n = 0;
   return (
-    <span className={className} aria-label={text}>
-      {text.split(' ').map((word, w) => (
-        <span key={w} className="inline-block whitespace-nowrap" aria-hidden>
-          {Array.from(word).map((ch, i) => {
-            const k = n++;
-            return (
-              <motion.span
-                key={i}
-                className="inline-block"
-                initial={{opacity: 0, y: '0.6em', rotateX: -80}}
-                animate={{opacity: 1, y: 0, rotateX: 0}}
-                transition={{delay: delay + k * 0.035, duration: 0.7, ease: [0.22, 1, 0.36, 1]}}
-              >
-                {ch}
-              </motion.span>
-            );
-          })}
-          {w < text.split(' ').length - 1 && <span className="inline-block">&nbsp;</span>}
-        </span>
-      ))}
+    <span className={`block overflow-hidden pb-[0.08em] ${className ?? ''}`}>
+      <motion.span
+        className="block"
+        initial={{y: '105%'}}
+        animate={{y: 0}}
+        transition={{delay, duration: 0.9, ease: [0.16, 1, 0.3, 1]}}
+      >
+        {text}
+      </motion.span>
     </span>
   );
 }
@@ -227,9 +209,9 @@ export function Lightbox({src, caption, onClose}: {src: string | null; caption?:
   return createPortal(
     <AnimatePresence>
       {src && (
-        <motion.div className="fixed inset-0 z-[150] grid cursor-zoom-out place-items-center bg-[#231f1e]/85 p-4 backdrop-blur" onClick={onClose} initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}}>
+        <motion.div className="fixed inset-0 z-[150] grid cursor-zoom-out place-items-center bg-ink/85 p-4" onClick={onClose} initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}}>
           <motion.img layoutId={src} src={src} alt={caption ?? ''} className="max-h-[86vh] max-w-full rounded-2xl shadow-2xl" />
-          {caption && <motion.p initial={{opacity: 0, y: 10}} animate={{opacity: 1, y: 0}} className="absolute bottom-6 rounded-full bg-[#231f1e] px-4 py-2 text-sm text-[#f5f0e8]">{caption}</motion.p>}
+          {caption && <motion.p initial={{opacity: 0, y: 10}} animate={{opacity: 1, y: 0}} className="absolute bottom-6 rounded-md bg-ink px-4 py-2 text-sm text-cream">{caption}</motion.p>}
         </motion.div>
       )}
     </AnimatePresence>,

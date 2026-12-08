@@ -9,7 +9,7 @@ import {ClickRipple} from '@/components/click-ripple';
 
 export function Providers({children}: {children: React.ReactNode}) {
   return (
-    <Theme theme={neutralTheme}>
+    <Theme theme={neutralTheme} mode="light">
       <LinkProvider component={Link}>
         <TransitionProvider>
           {children}

@@ -54,10 +54,8 @@ function Hero({onPick}: {onPick: (o: OperationOption) => void}) {
   const ys = {public: 0, private: 1} as const;
   return (
     <section className="section pb-20 pt-28 md:pt-36">
-      <p className="eyebrow">최종보고서 제Ⅴ장 2. 다. 운영형태</p>
       <h1 className="h-display mt-4 text-5xl md:text-7xl">
         <SplitText text="누가 운영하고," />
-        <br />
         <SplitText text="카페는 어떻게 할까" delay={0.4} />
       </h1>
       <motion.p className="mt-6 max-w-2xl text-lg text-muted" initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: 1}}>
@@ -130,10 +128,7 @@ function Background() {
           return (
             <Reveal key={b.title} delay={i * 0.1}>
               <TiltCard className="card-surface relative h-full p-7">
-                <motion.span className="grid size-12 place-items-center rounded-2xl bg-ink text-cream" whileHover={{rotate: 360}} transition={{duration: 0.6}}>
-                  <Icon size={22} />
-                </motion.span>
-                <h3 className="mt-6 text-xl font-bold">{b.title}</h3>
+                <h3 className="flex items-start gap-2 text-xl font-bold"><Icon size={20} aria-hidden className="mt-1 shrink-0 text-o2" />{b.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted">{b.body}</p>
               </TiltCard>
             </Reveal>
@@ -155,21 +150,15 @@ function OptionCards({onPick, openId}: {onPick: (o: OperationOption) => void; op
             <motion.button
               layoutId={`opt-${o.id}`}
               onClick={() => onPick(o)}
-              className="group relative flex h-[360px] w-full flex-col overflow-hidden rounded-[28px] p-6 text-left text-white"
+              className="group relative flex h-[360px] w-full flex-col overflow-hidden rounded-xl p-6 text-left text-white"
               style={{background: OPTION_COLORS[o.id], visibility: openId === o.id ? 'hidden' : 'visible'}}
               whileHover={{y: -10, rotate: i % 2 ? 1.2 : -1.2}}
               whileTap={{scale: 0.96}}
             >
-              <motion.span
-                className="absolute -bottom-10 -right-10 text-[11rem] font-black leading-none text-white/15"
-                whileHover={{scale: 1.1}}
-              >
-                {o.id}
-              </motion.span>
-              <span className="text-sm text-white/90">{o.id}안</span>
+              <span className="text-sm text-white">{o.id}안</span>
               <span className="mt-2 text-3xl font-bold">{o.name}</span>
-              <span className="mt-3 text-[15px] leading-snug text-white/90">{o.tagline}</span>
-              <span className="mt-auto inline-flex w-fit items-center gap-1 rounded-full bg-white/20 px-3 py-1.5 text-xs backdrop-blur transition group-hover:bg-white group-hover:text-ink">
+              <span className="mt-3 text-[15px] leading-snug text-white">{o.tagline}</span>
+              <span className="mt-auto inline-flex w-fit items-center gap-1 rounded-md border border-white/50 px-3 py-1.5 text-xs transition group-hover:bg-white group-hover:text-ink">
                 자세히 보기 <Sparkles size={12} />
               </span>
             </motion.button>
@@ -374,7 +363,7 @@ function Roles() {
               header: `${o.id}안 ${o.short}`,
               renderCell: (r: Row) => (
                 <motion.span
-                  animate={{opacity: i === idx ? 1 : 0.35, scale: i === idx ? 1.02 : 1}}
+                  animate={{opacity: i === idx ? 1 : 0.7, scale: i === idx ? 1.02 : 1}}
                   className="block rounded-lg px-2 py-1 text-[14px]"
                   style={{background: i === idx ? `${OPTION_COLORS[o.id]}1c` : 'transparent', color: i === idx ? '#231F1E' : undefined}}
                 >
@@ -482,15 +471,15 @@ function Partner() {
             <motion.div key={m} initial={{opacity: 0, rotateY: -60}} animate={{opacity: 1, rotateY: 0}} exit={{opacity: 0, rotateY: 60}} transition={{duration: 0.4}} style={{transformPerspective: 900}}
               className="mt-6 grid gap-4 rounded-2xl bg-[#3A6E2C] p-6 text-white md:grid-cols-3">
               <div>
-                <p className="text-xs text-white/85">{months[m]}의 파트너(예시)</p>
+                <p className="text-xs text-white">{months[m]}의 파트너(예시)</p>
                 <p className="mt-1 text-2xl font-bold">{kinds[m % 4]} 팝업</p>
               </div>
               <div className="text-sm">
-                <p className="text-white/85">시민 공익 프로그램(협약 명시)</p>
+                <p className="text-white">시민 공익 프로그램(협약 명시)</p>
                 <p className="mt-1">주 1 ~ 2회 무료 시음회 · 예약제 다도 클래스</p>
               </div>
               <div className="text-sm">
-                <p className="text-white/85">진흥원</p>
+                <p className="text-white">진흥원</p>
                 <p className="mt-1">공간 · 행정 · 홍보, 예약 관리, 월간 결과보고서 점검</p>
               </div>
             </motion.div>
@@ -540,11 +529,11 @@ function Fairness() {
         {FAIRNESS.map((f, i) => (
           <button key={f.title} onClick={() => setFlip(flip === i ? null : i)} className="h-56 [perspective:1000px]">
             <motion.div className="relative size-full [transform-style:preserve-3d]" animate={{rotateY: flip === i ? 180 : 0}} transition={{type: 'spring', stiffness: 140, damping: 15}}>
-              <div className="absolute inset-0 flex flex-col justify-between rounded-3xl bg-ink p-6 text-left text-cream [backface-visibility:hidden]">
-                <span className="font-mono text-sm text-cream/50">0{i + 1}</span>
+              <div className="absolute inset-0 flex flex-col justify-between rounded-xl bg-ink p-6 text-left text-cream [backface-visibility:hidden]">
+                <span className="text-sm text-cream/80">0{i + 1}</span>
                 <span className="text-2xl font-bold">{f.title}</span>
               </div>
-              <div className="absolute inset-0 flex items-center rounded-3xl border border-line bg-paper p-6 text-left text-[15px] leading-relaxed [backface-visibility:hidden] [transform:rotateY(180deg)]">
+              <div className="absolute inset-0 flex items-center rounded-xl border border-line bg-paper p-6 text-left text-[15px] leading-relaxed [backface-visibility:hidden] [transform:rotateY(180deg)]">
                 {f.body}
               </div>
             </motion.div>

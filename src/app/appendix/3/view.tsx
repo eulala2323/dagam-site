@@ -112,7 +112,7 @@ function Principles() {
         <ul className="space-y-3">
           {ps.map((p, i) => (
             <Reveal key={p} delay={i * 0.08}>
-              <li className="flex gap-3 rounded-2xl bg-paper p-4 text-[15px]"><span className="font-mono text-muted">0{i + 1}</span>{p}</li>
+              <li className="flex gap-3 rounded-2xl bg-paper p-4 text-[15px]"><span className="text-muted">0{i + 1}</span>{p}</li>
             </Reveal>
           ))}
         </ul>

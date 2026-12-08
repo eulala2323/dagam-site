@@ -29,11 +29,11 @@ function Principles() {
           return (
             <button key={p.no} onClick={() => setFlip((s) => { const n = new Set(s); if (n.has(i)) n.delete(i); else n.add(i); return n; })} className="h-48 [perspective:1000px]">
               <motion.div className="relative size-full [transform-style:preserve-3d]" animate={{rotateX: on ? 180 : 0}} transition={{type: 'spring', stiffness: 150, damping: 15}}>
-                <div className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-line bg-paper p-5 text-left [backface-visibility:hidden]">
+                <div className="absolute inset-0 flex flex-col justify-between rounded-xl border border-line bg-paper p-5 text-left [backface-visibility:hidden]">
                   <span className="flex items-center gap-1 text-xs font-semibold text-o2"><X size={14} /> 이렇게 말하지 않아요</span>
                   <span className="text-lg font-semibold text-muted line-through decoration-o2/60">{p.no}</span>
                 </div>
-                <div className="absolute inset-0 flex flex-col justify-between rounded-3xl bg-o4 p-5 text-left text-white [backface-visibility:hidden] [transform:rotateX(180deg)]">
+                <div className="absolute inset-0 flex flex-col justify-between rounded-xl bg-o4 p-5 text-left text-white [backface-visibility:hidden] [transform:rotateX(180deg)]">
                   <span className="flex items-center gap-1 text-xs font-semibold"><Check size={14} /> 이렇게 말해요</span>
                   <span className="text-lg font-bold">{p.yes}</span>
                 </div>
@@ -86,7 +86,7 @@ function Player() {
                   ) : (
                     <div className={`max-w-[80%] ${l.side === 'user' ? 'text-right' : ''}`}>
                       <p className="mb-1 text-xs text-muted">{l.who}</p>
-                      <p className={`rounded-3xl px-5 py-3 text-[15px] leading-relaxed ${l.side === 'staff' ? 'rounded-tl-md bg-o1 text-white' : 'rounded-tr-md bg-line'}`}>{l.text}</p>
+                      <p className={`rounded-xl px-5 py-3 text-[15px] leading-relaxed ${l.side === 'staff' ? 'rounded-tl-md bg-o1 text-white' : 'rounded-tr-md bg-line'}`}>{l.text}</p>
                     </div>
                   )}
                 </motion.div>

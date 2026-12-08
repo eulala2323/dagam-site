@@ -23,10 +23,7 @@ export function AppendixShell({n, lead, children}: {n: 1 | 2 | 3 | 4 | 5; lead: 
             transition={{duration: 1.4, ease: [0.22, 1, 0.36, 1]}}
           />
           <div className="section relative">
-            <motion.span className="inline-block rounded-full px-3 py-1 text-sm font-semibold text-white" style={{background: a.color}} initial={{scale: 0}} animate={{scale: 1}} transition={{type: 'spring', delay: 0.2}}>
-              부록 {n}
-            </motion.span>
-            <h1 className="h-display mt-5 text-5xl md:text-7xl"><SplitText text={a.title} delay={0.2} /></h1>
+            <h1 className="h-display text-5xl md:text-7xl"><span className="mb-2 block text-2xl font-semibold md:text-3xl" style={{color: a.color}}>부록 {n}</span><SplitText text={a.title} delay={0.2} /></h1>
             <motion.p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted" initial={{opacity: 0, y: 10}} animate={{opacity: 1, y: 0}} transition={{delay: 0.8}}>
               {lead}
             </motion.p>
@@ -35,12 +32,12 @@ export function AppendixShell({n, lead, children}: {n: 1 | 2 | 3 | 4 | 5; lead: 
         {children}
         <section className="section py-16">
           <ZoomLink href={`/appendix/${next.n}`} color={next.color} className="group block">
-            <motion.div whileHover={{scale: 1.02}} className="flex items-center justify-between rounded-[28px] p-8 text-white" style={{background: next.color}}>
+            <motion.div whileHover={{scale: 1.02}} className="flex items-center justify-between rounded-xl p-8 text-white" style={{background: next.color}}>
               <span>
-                <span className="text-sm text-white/90">다음 · 부록 {next.n}</span>
+                <span className="text-sm text-white">다음 부록 {next.n}</span>
                 <span className="mt-1 block text-3xl font-bold">{next.title}</span>
               </span>
-              <span className="text-4xl transition group-hover:translate-x-2">→</span>
+              <span className="border-b border-white pb-1 text-sm font-semibold transition group-hover:translate-x-2">넘어가기</span>
             </motion.div>
           </ZoomLink>
         </section>

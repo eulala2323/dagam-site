@@ -36,18 +36,18 @@ function FourSteps() {
             key={s.step}
             onClick={() => setI(k)}
             layout
-            className="relative z-10 rounded-3xl p-6 text-left"
+            className="relative z-10 rounded-xl p-6 text-left"
             animate={{background: i === k ? colors[k] : '#fbf8f3', color: i === k ? '#fff' : '#231F1E', scale: i === k ? 1.04 : 1}}
             whileHover={{y: -6}}
             transition={{type: 'spring', stiffness: 260, damping: 22}}
             style={{border: '1px solid #e3dacd'}}
           >
-            <span className="font-mono text-sm opacity-60">STEP {k + 1}</span>
+            <span className="text-sm opacity-60">{k + 1}단계</span>
             <span className="mt-2 block text-2xl font-bold">{s.step}</span>
             <span className="mt-3 block text-lg">“{s.q}”</span>
             <AnimatePresence>
               {i === k && (
-                <motion.span initial={{opacity: 0, height: 0}} animate={{opacity: 1, height: 'auto'}} exit={{opacity: 0, height: 0}} className="mt-4 block overflow-hidden rounded-2xl bg-white/20 p-3 text-sm">
+                <motion.span initial={{opacity: 0, height: 0}} animate={{opacity: 1, height: 'auto'}} exit={{opacity: 0, height: 0}} className="mt-4 block overflow-hidden rounded-2xl bg-white/10 p-3 text-sm">
                   남는 것 · {s.out}
                 </motion.span>
               )}
@@ -81,13 +81,13 @@ function Modules() {
                 onClick={() => setOpen(k)}
                 whileHover={{scale: 1.06, rotate: k % 2 ? 2 : -2}}
                 whileTap={{scale: 0.95}}
-                className="w-full rounded-[26px] p-5 text-left text-white shadow-xl"
+                className="w-full rounded-xl p-5 text-left text-white shadow-xl"
                 style={{background: mod.color}}
               >
-                <span className="text-xs text-white/90">{mod.t}</span>
+                <span className="text-xs text-white">{mod.t}</span>
                 <span className="mt-1 block text-2xl font-bold">{mod.name}</span>
-                <span className="block text-white/85">{mod.verb}</span>
-                <span className="mt-3 block text-xs text-white/85">기록 방식 · {mod.record}</span>
+                <span className="block text-white">{mod.verb}</span>
+                <span className="mt-3 block text-xs text-white">기록 방식 · {mod.record}</span>
                 {mod.note && <span className="mt-2 inline-block rounded-full bg-white/25 px-2 py-0.5 text-[11px]">{mod.note}</span>}
               </motion.button>
             </Reveal>
@@ -146,7 +146,7 @@ function Visit() {
           </div>
         </div>
         <AnimatePresence mode="wait">
-          <motion.div key={step} initial={{opacity: 0, y: 20, scale: 0.97}} animate={{opacity: 1, y: 0, scale: 1}} exit={{opacity: 0, y: -20}} className="mt-10 grid gap-4 rounded-2xl bg-cream p-6 md:grid-cols-[1fr_auto]">
+          <motion.div key={step} initial={{opacity: 0, y: 20, scale: 0.97}} animate={{opacity: 1, y: 0, scale: 1}} exit={{opacity: 0, y: -20}} className="mt-10 grid gap-4 border-t border-line pt-6 md:grid-cols-[1fr_auto]">
             <div>
               <p className="text-2xl font-bold">{cur.n}. {cur.name}</p>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">{cur.body}</p>
@@ -174,7 +174,7 @@ function Org() {
       <SegmentedControl value={sel} onChange={setSel} label="운영형태">
         {OPTIONS.map((o) => <SegmentedControlItem key={o.id} value={String(o.id)} label={`${o.id}안 ${o.short}`} />)}
       </SegmentedControl>
-      <div className="card-surface relative mt-6 overflow-hidden p-6 md:p-10">
+      <div className="relative mt-8">
         <div className="flex flex-col items-center gap-6">
           <OrgNode title="발주기관" sub="서울시평생교육진흥원" dark />
           <Line />

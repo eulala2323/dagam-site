@@ -146,7 +146,7 @@ function FloorPlan({onPick}: {onPick: (s: Space) => void}) {
             {WALK_ROUTE.map((r, i) => (
               <motion.li key={r.id} onClick={() => { setStep(i); setPlay(false); }} animate={{opacity: step === -1 || i <= step ? 1 : 0.4, x: i === step ? 8 : 0}}
                 className={`flex cursor-pointer gap-3 rounded-2xl border p-3 ${i === step ? 'border-o2 bg-paper shadow' : 'border-transparent'}`}>
-                <span className="grid size-7 shrink-0 place-items-center rounded-full text-sm font-bold text-white" style={{background: i <= step ? '#B5432C' : '#cfc4b4'}}>{i + 1}</span>
+                <span className="grid size-7 shrink-0 place-items-center rounded-full text-sm font-bold" style={{background: i <= step ? '#B5432C' : '#e3dacd', color: i <= step ? '#fff' : '#231f1e'}}>{i + 1}</span>
                 <span>
                   <span className="font-semibold">{r.name}</span>
                   <span className="block text-[13px] text-muted">{r.body}</span>
@@ -188,7 +188,7 @@ function Types() {
       <div className="grid gap-4 md:grid-cols-4">
         {SPACE_TYPES.map((t, i) => (
           <Reveal key={t.type} delay={i * 0.08}>
-            <motion.div whileHover={{y: -10}} className="group relative h-full overflow-hidden rounded-3xl border border-line bg-paper p-6">
+            <motion.div whileHover={{y: -10}} className="group relative h-full overflow-hidden rounded-xl border border-line bg-paper p-6">
               <motion.span className="absolute -right-10 -top-10 size-32 rounded-full opacity-15 transition-transform duration-500 group-hover:scale-[3]" style={{background: colors[i]}} />
               <p className="relative text-xl font-bold" style={{color: colors[i]}}>{t.type}</p>
               <p className="relative mt-3 font-semibold">{t.spaces}</p>
@@ -213,7 +213,7 @@ function Photos() {
       <SectionHead num="05" eyebrow="부그림 2-4 · 2-10" title="공간 스타일링" desc="사진을 누르면 크게 볼 수 있습니다" />
       <div className="grid gap-4 md:grid-cols-[1fr_1.4fr]">
         {photos.map((p) => (
-          <motion.button key={p.src} layoutId={p.src} onClick={() => setZ(p.src)} whileHover={{scale: 1.02}} className="overflow-hidden rounded-3xl">
+          <motion.button key={p.src} layoutId={p.src} onClick={() => setZ(p.src)} whileHover={{scale: 1.02}} className="overflow-hidden rounded-xl">
             <motion.img src={p.src} alt={p.cap} className="h-72 w-full object-cover md:h-96" whileHover={{scale: 1.08}} transition={{duration: 0.8}} />
           </motion.button>
         ))}
