@@ -27,7 +27,7 @@ export function SiteNav({back, title, color = '#231F1E'}: {back?: string; title?
   const idx = SEQUENCE.findIndex((s) => s.href === pathname);
 
   const go = (d: 1 | -1) => {
-    const next = SEQUENCE[idx + d];
+    const next = idx === SEQUENCE.length - 1 && d === 1 ? SEQUENCE[0] : SEQUENCE[idx + d];
     if (!next) return;
     if (d === 1) {
       const w = window.innerWidth, h = window.innerHeight;
@@ -98,7 +98,7 @@ export function SiteNav({back, title, color = '#231F1E'}: {back?: string; title?
                 </button>
               ))}
             </div>
-            <button aria-label="다음 화면" onClick={() => go(1)} disabled={idx >= SEQUENCE.length - 1} className="grid size-8 place-items-center rounded-full transition hover:bg-line disabled:opacity-30">
+            <button aria-label={idx === SEQUENCE.length - 1 ? '처음 화면으로' : '다음 화면'} title={idx === SEQUENCE.length - 1 ? '처음 화면으로' : undefined} onClick={() => go(1)} disabled={idx < 0} className="grid size-8 place-items-center rounded-full transition hover:bg-line disabled:opacity-30">
               <ChevronRight size={16} />
             </button>
             <button aria-label="전체화면" onClick={toggleFs} className="grid size-8 place-items-center rounded-full transition hover:bg-line" title="전체화면 (F)">

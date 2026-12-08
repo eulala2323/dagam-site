@@ -31,11 +31,11 @@ export function AppendixShell({n, lead, children}: {n: 1 | 2 | 3 | 4 | 5; lead: 
         </section>
         {children}
         <section className="section py-16">
-          <ZoomLink href={`/appendix/${next.n}`} color={next.color} className="group block">
-            <motion.div whileHover={{scale: 1.02}} className="flex items-center justify-between rounded-xl p-8 text-white" style={{background: next.color}}>
+          <ZoomLink href={n === 5 ? '/' : `/appendix/${next.n}`} color={n === 5 ? '#231F1E' : next.color} className="group block">
+            <motion.div whileHover={{scale: 1.02}} className="flex items-center justify-between rounded-xl p-8 text-white" style={{background: n === 5 ? '#231F1E' : next.color}}>
               <span>
-                <span className="text-sm text-white">다음 부록 {next.n}</span>
-                <span className="mt-1 block text-3xl font-bold">{next.title}</span>
+                <span className="text-sm text-white">{n === 5 ? '마지막 부록입니다' : `다음 부록 ${next.n}`}</span>
+                <span className="mt-1 block text-3xl font-bold">{n === 5 ? '처음 화면으로' : next.title}</span>
               </span>
               <span className="border-b border-white pb-1 text-sm font-semibold transition group-hover:translate-x-2">넘어가기</span>
             </motion.div>
