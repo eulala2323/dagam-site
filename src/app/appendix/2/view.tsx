@@ -53,15 +53,15 @@ function Vision() {
 /* ---------- 평면도 ---------- */
 type Zone = {id: string; label: string; x: number; y: number; w: number; h: number; color: string; space?: string};
 const ZONES: Zone[] = [
-  {id: 'salon-shared', label: '공유살롱', x: 570, y: 330, w: 215, h: 250, color: '#D07560', space: 'shared'},
-  {id: 'salon-imm', label: '몰입살롱', x: 790, y: 330, w: 210, h: 250, color: '#6E8A5C', space: 'immersive'},
+  {id: 'salon-shared', label: '공유살롱', x: 570, y: 330, w: 215, h: 250, color: '#B3533F', space: 'shared'},
+  {id: 'salon-imm', label: '몰입살롱', x: 790, y: 330, w: 210, h: 250, color: '#556E45', space: 'immersive'},
   {id: 'welcome', label: '웰컴존', x: 640, y: 800, w: 200, h: 110, color: '#231F1E'},
-  {id: 'stage', label: '다감스테이지', x: 640, y: 1040, w: 190, h: 390, color: '#5F8A9C', space: 'stage'},
-  {id: 'library', label: '라이브러리', x: 850, y: 1060, w: 120, h: 260, color: '#6E8A5C', space: 'library'},
+  {id: 'stage', label: '다감스테이지', x: 640, y: 1040, w: 190, h: 390, color: '#47707F', space: 'stage'},
+  {id: 'library', label: '라이브러리', x: 850, y: 1060, w: 120, h: 260, color: '#556E45', space: 'library'},
   {id: 'sound', label: '사운드', x: 850, y: 1335, w: 140, h: 110, color: '#6B4E3D', space: 'sound'},
   {id: 'cafe', label: '다감카페', x: 210, y: 1290, w: 330, h: 250, color: '#6B4E3D', space: 'cafe'},
-  {id: 'table', label: '다감테이블', x: 720, y: 1540, w: 250, h: 90, color: '#D07560', space: 'table'},
-  {id: 'garden', label: '다감가든', x: -300, y: 1080, w: 280, h: 520, color: '#4E8A3E', space: 'garden'},
+  {id: 'table', label: '다감테이블', x: 720, y: 1540, w: 250, h: 90, color: '#B3533F', space: 'table'},
+  {id: 'garden', label: '다감가든', x: -300, y: 1080, w: 280, h: 520, color: '#3A6E2C', space: 'garden'},
 ];
 const POINTS: Record<string, [number, number]> = {
   welcome: [740, 855], cafe: [375, 1415], stage: [735, 1235], table: [845, 1585], sound: [920, 1390], library: [910, 1190], salon: [785, 455], garden: [-160, 1340], welcome2: [740, 855],
@@ -113,7 +113,7 @@ function FloorPlan({onPick}: {onPick: (s: Space) => void}) {
                   initial={{opacity: 0, scale: 0.6}} whileInView={{opacity: 1, scale: 1}} viewport={{once: true}} transition={{delay: 0.4 + i * 0.08, type: 'spring'}}
                   style={{transformOrigin: `${z.x + z.w / 2}px ${z.y + z.h / 2}px`, transformBox: 'view-box'}}>
                   <motion.rect x={z.x} y={z.y} width={z.w} height={z.h} rx={z.id === 'garden' ? 120 : 26} fill={z.color}
-                    animate={{fillOpacity: active ? 0.95 : 0.55, scale: active ? 1.05 : 1}} style={{transformOrigin: `${z.x + z.w / 2}px ${z.y + z.h / 2}px`, transformBox: 'view-box'}} />
+                    animate={{fillOpacity: active ? 1 : 0.85, scale: active ? 1.05 : 1}} style={{transformOrigin: `${z.x + z.w / 2}px ${z.y + z.h / 2}px`, transformBox: 'view-box'}} />
                   <text x={z.x + z.w / 2} y={z.y + z.h / 2 + 12} textAnchor="middle" fontSize={z.w < 150 ? 28 : 36} fontWeight={700} fill="#fff" style={{pointerEvents: 'none'}}>
                     {z.label}
                   </text>
@@ -121,17 +121,17 @@ function FloorPlan({onPick}: {onPick: (s: Space) => void}) {
               );
             })}
             {pts.length > 1 && (
-              <motion.path key={step} d={d} fill="none" stroke="#D2553E" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="22 18"
+              <motion.path key={step} d={d} fill="none" stroke="#B5432C" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="22 18"
                 initial={{pathLength: 0.85}} animate={{pathLength: 1}} transition={{duration: 0.5}} />
             )}
             {WALK_ROUTE.slice(0, step + 1).map((r, i) => i < 8 && (
               <g key={r.id}>
-                <circle cx={POINTS[r.id][0]} cy={POINTS[r.id][1] - 70} r={30} fill="#D2553E" />
+                <circle cx={POINTS[r.id][0]} cy={POINTS[r.id][1] - 70} r={30} fill="#B5432C" />
                 <text x={POINTS[r.id][0]} y={POINTS[r.id][1] - 60} textAnchor="middle" fontSize={30} fontWeight={800} fill="#fff">{i + 1}</text>
               </g>
             ))}
             {step >= 0 && (
-              <motion.circle r={26} fill="#fff" stroke="#D2553E" strokeWidth={10} animate={{cx: POINTS[WALK_ROUTE[step].id][0], cy: POINTS[WALK_ROUTE[step].id][1]}} transition={{type: 'spring', stiffness: 60, damping: 14}} />
+              <motion.circle r={26} fill="#fff" stroke="#B5432C" strokeWidth={10} animate={{cx: POINTS[WALK_ROUTE[step].id][0], cy: POINTS[WALK_ROUTE[step].id][1]}} transition={{type: 'spring', stiffness: 60, damping: 14}} />
             )}
           </svg>
         </div>
@@ -146,7 +146,7 @@ function FloorPlan({onPick}: {onPick: (s: Space) => void}) {
             {WALK_ROUTE.map((r, i) => (
               <motion.li key={r.id} onClick={() => { setStep(i); setPlay(false); }} animate={{opacity: step === -1 || i <= step ? 1 : 0.4, x: i === step ? 8 : 0}}
                 className={`flex cursor-pointer gap-3 rounded-2xl border p-3 ${i === step ? 'border-o2 bg-paper shadow' : 'border-transparent'}`}>
-                <span className="grid size-7 shrink-0 place-items-center rounded-full text-sm font-bold text-white" style={{background: i <= step ? '#D2553E' : '#cfc4b4'}}>{i + 1}</span>
+                <span className="grid size-7 shrink-0 place-items-center rounded-full text-sm font-bold text-white" style={{background: i <= step ? '#B5432C' : '#cfc4b4'}}>{i + 1}</span>
                 <span>
                   <span className="font-semibold">{r.name}</span>
                   <span className="block text-[13px] text-muted">{r.body}</span>
@@ -181,7 +181,7 @@ function Cards({onPick}: {onPick: (s: Space) => void}) {
 }
 
 function Types() {
-  const colors = ['#231F1E', '#2F78A8', '#D2553E', '#4E8A3E'];
+  const colors = ['#231F1E', '#2F78A8', '#B5432C', '#3A6E2C'];
   return (
     <section className="section py-20">
       <SectionHead num="04" eyebrow="부표 2-8 공간 이용 유형" title="네 가지 이용 유형" desc="유형에 따라 예약 여부, 진행 인력, 운영 중 관리 방식이 달라짐. 프로그램이 없는 시간대는 상시 이용 시간으로 운영하고 라운지 체류도 이용 실적으로 기록함" />
@@ -231,8 +231,8 @@ function Crisis() {
       <div className="flex flex-wrap gap-1 md:flex-nowrap">
         {CRISIS.map((c, k) => (
           <motion.button key={c.s} onClick={() => setI(k)} whileHover={{y: -4}} whileTap={{scale: 0.95}}
-            className="relative flex-1 py-5 text-center font-bold text-white"
-            style={{clipPath: 'polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 12% 50%)', background: k <= i ? `hsl(${8 + k * 2} 62% ${48 - k * 3}%)` : '#cfc4b4', minWidth: 110}}
+            className="relative flex-1 py-5 text-center font-bold"
+            style={{clipPath: 'polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 12% 50%)', background: k <= i ? `hsl(${8 + k * 2} 60% ${40 - k * 3}%)` : '#e3dacd', color: k <= i ? '#fff' : '#231F1E', minWidth: 110}}
             animate={{scale: k === i ? 1.06 : 1}}>
             <span className="block text-xs opacity-75">{k + 1}</span>{c.s}
           </motion.button>

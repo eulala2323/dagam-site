@@ -10,7 +10,7 @@ import {Footer, SiteNav} from '@/components/site-nav';
 export function AppendixHub() {
   return (
     <>
-      <SiteNav back="/" title="부록 1 ~ 5" color="#D2553E" />
+      <SiteNav back="/" title="부록 1 ~ 5" color="#B5432C" />
       <PageEnter>
         <section className="section pb-14 pt-28 md:pt-36">
           <p className="eyebrow">본운영 매뉴얼(초안)</p>
@@ -32,7 +32,7 @@ export function AppendixHub() {
                   <TiltCard className="group relative h-full overflow-hidden rounded-[28px] p-7 text-white" style={{background: a.color}} max={6}>
                     <motion.img src={a.art} alt="" className="absolute -bottom-16 -right-16 size-64 rounded-full object-cover opacity-40 transition duration-700 group-hover:-rotate-45 group-hover:scale-125 group-hover:opacity-70" />
                     <div className="relative flex h-full flex-col">
-                      <span className="text-sm text-white/75">부록 {a.n}</span>
+                      <span className="text-sm text-white/90">부록 {a.n}</span>
                       <span className="mt-2 text-2xl font-bold md:text-3xl">{a.title}</span>
                       <span className="mt-3 max-w-sm text-sm leading-relaxed text-white/85">{a.desc}</span>
                       <span className="mt-auto flex flex-wrap gap-1.5">

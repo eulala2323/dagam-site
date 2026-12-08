@@ -1,9 +1,9 @@
 export const APPENDICES = [
   { n: 1, title: "교육과정 · 운영모델 가이드", desc: "학습 4단계와 4개 모듈, 1회 방문 흐름, 운영조직과 협업체계", color: "#2F78A8", art: "/img/space/stage-art.webp", stats: ["부표 66개", "4개 모듈", "7단계 여정"] },
-  { n: 2, title: "공간 운영매뉴얼", desc: "웰컴존과 8개 감각 공간, 동선, 공간별 운영 기준과 위기 대응", color: "#4E8A3E", art: "/img/space/garden-art.webp", stats: ["8개 공간", "9단계 동선", "위기 대응 6단계"] },
-  { n: 3, title: "제작물", desc: "여정을 따라 손에 쥐어지는 안내물의 구성 · 사양 · 배포 기준", color: "#D2553E", art: "/img/space/shared-art.webp", stats: ["안내물 5종", "공간소개 8종", "감각 스티커 5종"] },
+  { n: 2, title: "공간 운영매뉴얼", desc: "웰컴존과 8개 감각 공간, 동선, 공간별 운영 기준과 위기 대응", color: "#3A6E2C", art: "/img/space/garden-art.webp", stats: ["8개 공간", "9단계 동선", "위기 대응 6단계"] },
+  { n: 3, title: "제작물", desc: "여정을 따라 손에 쥐어지는 안내물의 구성 · 사양 · 배포 기준", color: "#B5432C", art: "/img/space/shared-art.webp", stats: ["안내물 5종", "공간소개 8종", "감각 스티커 5종"] },
   { n: 4, title: "현장 응대 시나리오", desc: "맞이 · 안내 · 배웅 대본과 상황별 응대", color: "#6B4E3D", art: "/img/space/sound-art.webp", stats: ["공통 응대", "산책 도슨트", "상황별 11종"] },
-  { n: 5, title: "시범운영 결과자료", desc: "2026. 11. 9. ~ 12. 5. 운영 값, 참여 현황, 만족도 조사", color: "#C9952B", art: "/img/space/cafe-art.webp", stats: ["453회 운영", "1,089명 승인", "체크인 627건"] },
+  { n: 5, title: "시범운영 결과자료", desc: "2026. 11. 9. ~ 12. 5. 운영 값, 참여 현황, 만족도 조사", color: "#8F6410", art: "/img/space/cafe-art.webp", stats: ["453회 운영", "1,089명 승인", "체크인 627건"] },
 ] as const;
 
 export const LEARNING_STEPS = [
@@ -15,8 +15,8 @@ export const LEARNING_STEPS = [
 
 export const MODULES = [
   { t: "TARGET 1", name: "다감산책", verb: "깨우기", goal: "다감을 둘러보며 무뎌진 감각 하나를 깨움", who: "처음 다감을 찾는 시민", out: "감각 체크 · 감각 한 줄", color: "#2F78A8", record: "체크" },
-  { t: "TARGET 2", name: "다감탐색", verb: "탐색하기", goal: "내 감각의 반응을 알아차리고 자신의 말로 표현함", who: "다감산책 경험자, 특정 감각에 관심 있는 시민", out: "감각 연상 · 감각 표현(글 · 그림)", color: "#4E8A3E", record: "연상 · 표현" },
-  { t: "TARGET 3", name: "다감몰입", verb: "몰입하기", goal: "오늘 느낀 감각을 자신만의 언어로 다시 정의함", who: "한 감각을 깊이 경험하고 싶은 시민", out: "감각 머물기 · 나의 감각 사전", color: "#D2553E", record: "감각 언어" },
+  { t: "TARGET 2", name: "다감탐색", verb: "탐색하기", goal: "내 감각의 반응을 알아차리고 자신의 말로 표현함", who: "다감산책 경험자, 특정 감각에 관심 있는 시민", out: "감각 연상 · 감각 표현(글 · 그림)", color: "#3A6E2C", record: "연상 · 표현" },
+  { t: "TARGET 3", name: "다감몰입", verb: "몰입하기", goal: "오늘 느낀 감각을 자신만의 언어로 다시 정의함", who: "한 감각을 깊이 경험하고 싶은 시민", out: "감각 머물기 · 나의 감각 사전", color: "#B5432C", record: "감각 언어" },
   { t: "TARGET 4", name: "다감체득", verb: "체화하기", goal: "자신의 감각을 꾸준히 돌보고 일상에서 실천함", who: "앞 모듈을 경험하고 꾸준한 참여를 원하는 시민", out: "감각일지 · 다감 건강 실천 선언문", color: "#6B4E3D", record: "일지 · 선언", note: "본운영부터 운영" },
 ];
 
@@ -67,14 +67,14 @@ export type Space = {
 };
 
 export const SPACES: Space[] = [
-  { id: "stage", name: "다감스테이지", en: "stage", sense: "촉각 : 만지다", where: "라운지", role: "웰니스 기기 · 재료를 직접 착용 · 경험하며 몸의 반응을 살핌", modules: "다감탐색(함께 하는 탐색) · 다감몰입", type: "예약 체험 공간", quote: "“발로 대지에 입 맞추듯 걸으세요.” — 틱낫한", practice: "아침 산책길, 발바닥에 집중하며 열 걸음", color: "#5F8A9C" },
-  { id: "immersive", name: "몰입살롱", en: "salon", sense: "시각 : 보다", where: "다감살롱 별실(커튼 안쪽)", role: "1인 몰입 공간. VR · 영상 · 조명 · 음향으로 휴식 · 수면 · 집중 콘텐츠를 경험함", modules: "다감탐색(혼자 하는 탐색) · 다감몰입", type: "예약 체험 공간", quote: "“진정한 발견의 여정은 새로운 풍경을 찾는 데 있지 않고, 새로운 눈을 갖는 데 있다.” — 마르셀 프루스트", practice: "매일 지나는 길에서 처음 보는 것 하나 찾기", color: "#6E8A5C" },
-  { id: "shared", name: "공유살롱", en: "salon", sense: "관계 : 나누다", where: "다감살롱 별실(커튼 바깥쪽)", role: "둘러앉아 감각과 생각을 나눔", modules: "다감몰입(북토크) · 경험 공유회 · 소모임 · 모듈 뒤 나눔", type: "강사 프로그램 공간", color: "#D07560" },
+  { id: "stage", name: "다감스테이지", en: "stage", sense: "촉각 : 만지다", where: "라운지", role: "웰니스 기기 · 재료를 직접 착용 · 경험하며 몸의 반응을 살핌", modules: "다감탐색(함께 하는 탐색) · 다감몰입", type: "예약 체험 공간", quote: "“발로 대지에 입 맞추듯 걸으세요.” — 틱낫한", practice: "아침 산책길, 발바닥에 집중하며 열 걸음", color: "#47707F" },
+  { id: "immersive", name: "몰입살롱", en: "salon", sense: "시각 : 보다", where: "다감살롱 별실(커튼 안쪽)", role: "1인 몰입 공간. VR · 영상 · 조명 · 음향으로 휴식 · 수면 · 집중 콘텐츠를 경험함", modules: "다감탐색(혼자 하는 탐색) · 다감몰입", type: "예약 체험 공간", quote: "“진정한 발견의 여정은 새로운 풍경을 찾는 데 있지 않고, 새로운 눈을 갖는 데 있다.” — 마르셀 프루스트", practice: "매일 지나는 길에서 처음 보는 것 하나 찾기", color: "#556E45" },
+  { id: "shared", name: "공유살롱", en: "salon", sense: "관계 : 나누다", where: "다감살롱 별실(커튼 바깥쪽)", role: "둘러앉아 감각과 생각을 나눔", modules: "다감몰입(북토크) · 경험 공유회 · 소모임 · 모듈 뒤 나눔", type: "강사 프로그램 공간", color: "#B3533F" },
   { id: "sound", name: "다감사운드", en: "sound", sense: "청각 : 듣다", where: "라운지(라이브러리 쪽 창가)", role: "LP를 직접 골라 턴테이블과 헤드폰으로 청음함", modules: "다감탐색(혼자 하는 탐색) · 음악 계열 다감몰입", type: "예약 체험 공간", quote: "“소음을 외면하면 방해가 되지만, 귀 기울이면 매혹이 된다.” — 존 케이지", practice: "하루 1분, 눈 감고 들리는 소리 세어 보기", color: "#6B4E3D" },
   { id: "cafe", name: "다감카페", en: "cafe", sense: "미각 : 맛보다", where: "라운지 중앙", role: "차와 먹거리로 맛과 향을 천천히 음미함", modules: "걷는 산책 감각 열기 · 맛보는 산책 · 차 · 식탁 계열 다감몰입", type: "강사 프로그램 공간", quote: "“당신이 무엇을 먹는지 말해 달라. 당신이 어떤 사람인지 말해 주겠다.” — 브리야사바랭", practice: "한 끼의 첫 숟가락은 천천히, 맛에 이름 붙여 보기", color: "#6B4E3D" },
-  { id: "table", name: "다감테이블", en: "table", sense: "인지 : 생각하다", where: "라운지 창가(대형 테이블)", role: "긴 테이블에 둘러앉아 명사 · 강사의 이야기를 듣고 질문함", modules: "명사세미나 · 향 · 가드닝 계열 다감몰입 · 다감체득 5회차", type: "강사 프로그램 공간", color: "#D07560" },
-  { id: "library", name: "다감라이브러리", en: "library", sense: "인지 : 읽다", where: "라운지(곡면 서가)", role: "감각 · 웰니스 도서를 골라 읽고 문장을 옮겨 적음", modules: "상시 열람 · 혼자 하는 탐색", type: "상시 이용 공간", color: "#6E8A5C" },
-  { id: "garden", name: "다감가든", en: "garden", sense: "후각 : 맡다", where: "외부 정원 · 온실", role: "식물과 계절 풍경으로 계절의 변화를 느낌", modules: "걷는 산책 마무리 · 가든 탐색 · 가드닝 계열 다감몰입", type: "강사 프로그램 · 상시 이용", quote: "“냄새는 수천 마일과 살아온 모든 세월을 건너 우리를 데려가는 마법사다.” — 헬렌 켈러", practice: "차 한 잔, 마시기 전에 세 번 향 맡기", color: "#5F8A9C" },
+  { id: "table", name: "다감테이블", en: "table", sense: "인지 : 생각하다", where: "라운지 창가(대형 테이블)", role: "긴 테이블에 둘러앉아 명사 · 강사의 이야기를 듣고 질문함", modules: "명사세미나 · 향 · 가드닝 계열 다감몰입 · 다감체득 5회차", type: "강사 프로그램 공간", color: "#B3533F" },
+  { id: "library", name: "다감라이브러리", en: "library", sense: "인지 : 읽다", where: "라운지(곡면 서가)", role: "감각 · 웰니스 도서를 골라 읽고 문장을 옮겨 적음", modules: "상시 열람 · 혼자 하는 탐색", type: "상시 이용 공간", color: "#556E45" },
+  { id: "garden", name: "다감가든", en: "garden", sense: "후각 : 맡다", where: "외부 정원 · 온실", role: "식물과 계절 풍경으로 계절의 변화를 느낌", modules: "걷는 산책 마무리 · 가든 탐색 · 가드닝 계열 다감몰입", type: "강사 프로그램 · 상시 이용", quote: "“냄새는 수천 마일과 살아온 모든 세월을 건너 우리를 데려가는 마법사다.” — 헬렌 켈러", practice: "차 한 잔, 마시기 전에 세 번 향 맡기", color: "#47707F" },
 ];
 
 export const SPACE_TYPES = [

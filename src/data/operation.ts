@@ -2,9 +2,9 @@ export type OptionId = 1 | 2 | 3 | 4;
 
 export const OPTION_COLORS: Record<OptionId, string> = {
   1: "#2F78A8",
-  2: "#D2553E",
-  3: "#C9952B",
-  4: "#4E8A3E",
+  2: "#B5432C",
+  3: "#8F6410",
+  4: "#3A6E2C",
 };
 
 export type OperationOption = {

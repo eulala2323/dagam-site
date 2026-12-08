@@ -37,7 +37,7 @@ export function AppendixShell({n, lead, children}: {n: 1 | 2 | 3 | 4 | 5; lead: 
           <ZoomLink href={`/appendix/${next.n}`} color={next.color} className="group block">
             <motion.div whileHover={{scale: 1.02}} className="flex items-center justify-between rounded-[28px] p-8 text-white" style={{background: next.color}}>
               <span>
-                <span className="text-sm text-white/75">다음 · 부록 {next.n}</span>
+                <span className="text-sm text-white/90">다음 · 부록 {next.n}</span>
                 <span className="mt-1 block text-3xl font-bold">{next.title}</span>
               </span>
               <span className="text-4xl transition group-hover:translate-x-2">→</span>

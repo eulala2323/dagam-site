@@ -72,7 +72,7 @@ export function Landing() {
             />
             <Entry
               href="/appendix"
-              color="#D2553E"
+              color="#B5432C"
               icon={<BookOpen size={22} />}
               kicker="본운영 매뉴얼(초안)"
               title="부록 1 ~ 5"
@@ -189,7 +189,7 @@ function Entry({href, color, icon, kicker, title, body, chips, img}: {
           <div className="relative" style={{transform: 'translateZ(40px)'}}>
             <div className="flex items-center gap-3">
               <span className="grid size-11 place-items-center rounded-2xl bg-white/20 backdrop-blur">{icon}</span>
-              <span className="text-sm text-white/80">{kicker}</span>
+              <span className="text-sm text-white/90">{kicker}</span>
             </div>
             <h2 className="mt-10 text-4xl font-bold tracking-tight md:text-5xl">{title}</h2>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/85">{body}</p>

@@ -3,7 +3,7 @@
 import {AnimatePresence, motion} from 'motion/react';
 import {useEffect, useState} from 'react';
 
-const COLORS = ['#2F78A8', '#D2553E', '#C9952B', '#4E8A3E', '#6B4E3D'];
+const COLORS = ['#2F78A8', '#B5432C', '#8F6410', '#3A6E2C', '#6B4E3D'];
 type R = {id: number; x: number; y: number; c: string};
 
 /** 화면 어디를 눌러도 감각 색의 물결과 작은 점들이 퍼지는 효과 */

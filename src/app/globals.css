@@ -15,12 +15,12 @@
   --color-muted: #6b625b;
   --color-line: #e3dacd;
   --color-o1: #2f78a8;
-  --color-o2: #d2553e;
-  --color-o3: #c9952b;
-  --color-o4: #4e8a3e;
-  --color-slate: #5f8a9c;
-  --color-sage: #6e8a5c;
-  --color-coral: #d07560;
+  --color-o2: #B5432C;
+  --color-o3: #8F6410;
+  --color-o4: #3A6E2C;
+  --color-slate: #47707F;
+  --color-sage: #556E45;
+  --color-coral: #B3533F;
   --color-cocoa: #6b4e3d;
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
@@ -35,7 +35,7 @@
     word-break: keep-all;
     -webkit-font-smoothing: antialiased;
   }
-  ::selection { background: #d0756044; }
+  ::selection { background: #B3533F44; }
 }
 
 @layer components {

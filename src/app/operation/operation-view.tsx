@@ -166,7 +166,7 @@ function OptionCards({onPick, openId}: {onPick: (o: OperationOption) => void; op
               >
                 {o.id}
               </motion.span>
-              <span className="text-sm text-white/80">{o.id}안</span>
+              <span className="text-sm text-white/90">{o.id}안</span>
               <span className="mt-2 text-3xl font-bold">{o.name}</span>
               <span className="mt-3 text-[15px] leading-snug text-white/90">{o.tagline}</span>
               <span className="mt-auto inline-flex w-fit items-center gap-1 rounded-full bg-white/20 px-3 py-1.5 text-xs backdrop-blur transition group-hover:bg-white group-hover:text-ink">
@@ -329,7 +329,7 @@ function Priority({onPick}: {onPick: (o: OperationOption) => void}) {
                 style={{background: OPTION_COLORS[o.id]}}
                 animate={active
                   ? {x: 0, y: 0, width: 220, height: 220, zIndex: 5, opacity: 1}
-                  : {x: Math.cos(ang) * 170, y: Math.sin(ang) * 130, width: 74, height: 74, zIndex: 1, opacity: 0.55}}
+                  : {x: Math.cos(ang) * 170, y: Math.sin(ang) * 130, width: 74, height: 74, zIndex: 1, opacity: 1}}
                 transition={{type: 'spring', stiffness: 170, damping: 17}}
               >
                 <span className={active ? 'text-center' : 'text-sm'}>
@@ -406,7 +406,7 @@ function Timetable() {
                 <Tooltip cursor={{fill: '#00000008'}} contentStyle={{borderRadius: 12, border: '1px solid #e3dacd'}} formatter={(v, n) => [`${v}회`, n]} />
                 <Legend iconType="circle" wrapperStyle={{fontSize: 13}} />
                 <Bar dataKey="docent" name="상시 · 도슨트(직원)" stackId="a" fill="#2F78A8" animationDuration={1400} />
-                <Bar dataKey="lecturer" name="강사 프로그램" stackId="a" fill="#D2553E" radius={[6, 6, 0, 0]} animationDuration={1400} animationBegin={600}>
+                <Bar dataKey="lecturer" name="강사 프로그램" stackId="a" fill="#B5432C" radius={[6, 6, 0, 0]} animationDuration={1400} animationBegin={600}>
                   <LabelList dataKey={(d: unknown) => (d as {docent: number; lecturer: number}).docent + (d as {lecturer: number}).lecturer} position="top" fontSize={12} formatter={(v: unknown) => `${v}회`} />
                 </Bar>
               </BarChart>
@@ -447,7 +447,7 @@ function Ring({label, value}: {label: string; value: number}) {
     <div className="flex items-center gap-3">
       <svg width="84" height="84" viewBox="0 0 84 84" className="-rotate-90">
         <circle cx="42" cy="42" r={r} fill="none" stroke="#e3dacd" strokeWidth="9" />
-        <motion.circle cx="42" cy="42" r={r} fill="none" stroke="#D2553E" strokeWidth="9" strokeLinecap="round" strokeDasharray={c}
+        <motion.circle cx="42" cy="42" r={r} fill="none" stroke="#B5432C" strokeWidth="9" strokeLinecap="round" strokeDasharray={c}
           initial={{strokeDashoffset: c}} whileInView={{strokeDashoffset: c * (1 - value / 100)}} viewport={{once: true}} transition={{duration: 1.4, ease: 'easeOut'}} />
       </svg>
       <div>
@@ -473,24 +473,24 @@ function Partner() {
             {months.map((mm, i) => (
               <motion.button key={mm} onClick={() => setM(i)} whileHover={{y: -4}} whileTap={{scale: 0.9}}
                 className={`rounded-xl py-3 text-sm font-semibold ${m === i ? 'text-white' : 'bg-cream'}`}
-                style={{background: m === i ? '#4E8A3E' : undefined}}>
+                style={{background: m === i ? '#3A6E2C' : undefined}}>
                 {mm}
               </motion.button>
             ))}
           </div>
           <AnimatePresence mode="wait">
             <motion.div key={m} initial={{opacity: 0, rotateY: -60}} animate={{opacity: 1, rotateY: 0}} exit={{opacity: 0, rotateY: 60}} transition={{duration: 0.4}} style={{transformPerspective: 900}}
-              className="mt-6 grid gap-4 rounded-2xl bg-[#4E8A3E] p-6 text-white md:grid-cols-3">
+              className="mt-6 grid gap-4 rounded-2xl bg-[#3A6E2C] p-6 text-white md:grid-cols-3">
               <div>
-                <p className="text-xs text-white/70">{months[m]}의 파트너(예시)</p>
+                <p className="text-xs text-white/85">{months[m]}의 파트너(예시)</p>
                 <p className="mt-1 text-2xl font-bold">{kinds[m % 4]} 팝업</p>
               </div>
               <div className="text-sm">
-                <p className="text-white/70">시민 공익 프로그램(협약 명시)</p>
+                <p className="text-white/85">시민 공익 프로그램(협약 명시)</p>
                 <p className="mt-1">주 1 ~ 2회 무료 시음회 · 예약제 다도 클래스</p>
               </div>
               <div className="text-sm">
-                <p className="text-white/70">진흥원</p>
+                <p className="text-white/85">진흥원</p>
                 <p className="mt-1">공간 · 행정 · 홍보, 예약 관리, 월간 결과보고서 점검</p>
               </div>
             </motion.div>
@@ -504,7 +504,7 @@ function Partner() {
           <div className="space-y-3">
             {OPTIONS[3].cases.map((c, i) => (
               <motion.div key={c.title} className="flex gap-4 rounded-2xl border border-line bg-paper p-4" whileHover={{scale: 1.02, x: 4}}>
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#4E8A3E] text-sm font-bold text-white">{i + 1}</span>
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#3A6E2C] text-sm font-bold text-white">{i + 1}</span>
                 <div>
                   <p className="text-[15px] font-semibold">{c.title}</p>
                   <p className="mt-1 text-[13px] text-muted">{c.insight}</p>

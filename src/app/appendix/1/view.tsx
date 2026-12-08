@@ -23,7 +23,7 @@ export function Appendix1() {
 
 function FourSteps() {
   const [i, setI] = useState(0);
-  const colors = ['#2F78A8', '#4E8A3E', '#D2553E', '#6B4E3D'];
+  const colors = ['#2F78A8', '#3A6E2C', '#B5432C', '#6B4E3D'];
   return (
     <section className="section py-20">
       <SectionHead num="01" eyebrow="부표 2-3 다감 학습 4단계" title="모든 프로그램은 같은 네 걸음" desc="체크인으로 시작해 체크아웃으로 마치며, 그 사이를 4단계로 진행함. 단계를 눌러 보세요" />
@@ -69,7 +69,7 @@ function Modules() {
         <svg viewBox="0 0 1000 260" className="absolute inset-0 hidden size-full md:block" preserveAspectRatio="none" aria-hidden>
           <motion.path d="M 120 200 C 250 200, 250 60, 375 60 S 500 200, 625 200 S 750 60, 880 60" fill="none" stroke="#231F1E" strokeOpacity={0.25} strokeWidth={2} strokeDasharray="6 8"
             initial={{pathLength: 0}} whileInView={{pathLength: 1}} viewport={{once: true}} transition={{duration: 2}} />
-          <circle r="7" fill="#D2553E">
+          <circle r="7" fill="#B5432C">
             <animateMotion dur="6s" repeatCount="indefinite" path="M 120 200 C 250 200, 250 60, 375 60 S 500 200, 625 200 S 750 60, 880 60" />
           </circle>
         </svg>
@@ -84,10 +84,10 @@ function Modules() {
                 className="w-full rounded-[26px] p-5 text-left text-white shadow-xl"
                 style={{background: mod.color}}
               >
-                <span className="text-xs text-white/75">{mod.t}</span>
+                <span className="text-xs text-white/90">{mod.t}</span>
                 <span className="mt-1 block text-2xl font-bold">{mod.name}</span>
                 <span className="block text-white/85">{mod.verb}</span>
-                <span className="mt-3 block text-xs text-white/70">기록 방식 · {mod.record}</span>
+                <span className="mt-3 block text-xs text-white/85">기록 방식 · {mod.record}</span>
                 {mod.note && <span className="mt-2 inline-block rounded-full bg-white/25 px-2 py-0.5 text-[11px]">{mod.note}</span>}
               </motion.button>
             </Reveal>
@@ -251,8 +251,8 @@ function Staffing() {
               {Array.from({length: s.people}).map((_, k) => (
                 <motion.div key={`${i}-${k}`} layout initial={{y: -80, opacity: 0, rotate: -30}} animate={{y: 0, opacity: 1, rotate: 0}} exit={{y: 40, opacity: 0}} transition={{type: 'spring', stiffness: 260, damping: 14, delay: k * 0.08}}
                   className="flex flex-col items-center">
-                  <span className="size-9 rounded-full" style={{background: k === 0 ? '#2F78A8' : k === s.people - 1 && s.guest ? '#C9952B' : '#D2553E'}} />
-                  <span className="mt-1 h-14 w-12 rounded-t-3xl" style={{background: k === 0 ? '#2F78A8' : k === s.people - 1 && s.guest ? '#C9952B' : '#D2553E'}} />
+                  <span className="size-9 rounded-full" style={{background: k === 0 ? '#2F78A8' : k === s.people - 1 && s.guest ? '#8F6410' : '#B5432C'}} />
+                  <span className="mt-1 h-14 w-12 rounded-t-3xl" style={{background: k === 0 ? '#2F78A8' : k === s.people - 1 && s.guest ? '#8F6410' : '#B5432C'}} />
                 </motion.div>
               ))}
             </AnimatePresence>

@@ -31,9 +31,9 @@ function Kpis() {
         {RESULT_KPIS.map((k, i) => (
           <Reveal key={k.label} delay={i * 0.07}>
             <motion.div whileHover={{y: -6, scale: 1.02}} className={`h-full rounded-3xl p-6 ${i === 3 ? 'bg-o3 text-white' : 'card-surface'}`}>
-              <p className={`text-sm ${i === 3 ? 'text-white/80' : 'text-muted'}`}>{k.label}</p>
+              <p className={`text-sm ${i === 3 ? 'text-white/90' : 'text-muted'}`}>{k.label}</p>
               <CountUp value={k.value} decimals={k.decimals ?? 0} suffix={k.suffix} className="mt-2 block text-4xl font-bold tracking-tight md:text-5xl" />
-              <p className={`mt-2 text-xs ${i === 3 ? 'text-white/80' : 'text-muted'}`}>{k.note}</p>
+              <p className={`mt-2 text-xs ${i === 3 ? 'text-white/90' : 'text-muted'}`}>{k.note}</p>
             </motion.div>
           </Reveal>
         ))}
@@ -46,7 +46,7 @@ function Kpis() {
               <XAxis dataKey="week" tickLine={false} axisLine={false} fontSize={13} />
               <YAxis hide />
               <Tooltip contentStyle={tip} formatter={(v) => [`${v}회`, '운영']} cursor={{fill: '#00000008'}} />
-              <Bar dataKey="count" fill="#C9952B" radius={[8, 8, 0, 0]} animationDuration={1300}>
+              <Bar dataKey="count" fill="#8F6410" radius={[8, 8, 0, 0]} animationDuration={1300}>
                 <LabelList dataKey="count" position="top" fontSize={13} formatter={(v: unknown) => `${v}회`} />
               </Bar>
             </BarChart>
@@ -120,7 +120,7 @@ function Satisfaction() {
                     <span className="text-[14px]">{s.q}</span>
                     <div className="flex items-center gap-3">
                       <div className="h-6 flex-1 overflow-hidden rounded-full bg-line/60">
-                        <motion.div className="h-full rounded-full" style={{background: top ? '#4E8A3E' : low ? '#D2553E' : '#2F78A8'}}
+                        <motion.div className="h-full rounded-full" style={{background: top ? '#3A6E2C' : low ? '#B5432C' : '#2F78A8'}}
                           initial={{width: 0}} animate={{width: `${w}%`}} transition={{type: 'spring', stiffness: 60, damping: 14, delay: i * 0.05}} />
                       </div>
                       <motion.span key={mode + s.q} initial={{opacity: 0, y: 6}} animate={{opacity: 1, y: 0}} className="w-14 text-right text-sm font-bold">
@@ -157,7 +157,7 @@ function Bookings() {
             <YAxis type="category" dataKey="name" width={170} fontSize={13} tickLine={false} axisLine={false} />
             <Tooltip contentStyle={tip} cursor={{fill: '#00000008'}} formatter={(v, _n, p) => [`${v}% (승인 ${(p.payload as {ok: number}).ok} / 정원 ${(p.payload as {cap: number}).cap})`, '승인 / 정원']} />
             <Bar dataKey="rate" radius={[0, 6, 6, 0]} animationDuration={900} key={m}>
-              {data.map((d) => <Cell key={d.name} fill={d.rate >= 80 ? '#4E8A3E' : d.rate >= 60 ? '#2F78A8' : '#D2553E'} />)}
+              {data.map((d) => <Cell key={d.name} fill={d.rate >= 80 ? '#3A6E2C' : d.rate >= 60 ? '#2F78A8' : '#B5432C'} />)}
               <LabelList dataKey="rate" position="right" fontSize={12} formatter={(v: unknown) => `${v}%`} />
             </Bar>
           </BarChart>
@@ -182,7 +182,7 @@ function People() {
                 <YAxis hide />
                 <Tooltip contentStyle={tip} cursor={{fill: '#00000008'}} formatter={(v) => [`${v}명`, '응답자']} />
                 <Bar dataKey="n" radius={[6, 6, 0, 0]} animationDuration={1200}>
-                  {AGES.map((a) => <Cell key={a.age} fill={['40대', '50대', '60대'].includes(a.age) ? '#D2553E' : '#cfc4b4'} />)}
+                  {AGES.map((a) => <Cell key={a.age} fill={['40대', '50대', '60대'].includes(a.age) ? '#B5432C' : '#cfc4b4'} />)}
                   <LabelList dataKey="n" position="top" fontSize={12} />
                 </Bar>
               </BarChart>
@@ -269,7 +269,7 @@ function Voices() {
               <motion.button key={it.name} onClick={() => setIssue(it)} whileHover={{x: 4}} className="grid w-full grid-cols-[150px_1fr_32px] items-center gap-3 text-left text-[13px] md:grid-cols-[190px_1fr_32px]">
                 <span className="truncate">{it.name}</span>
                 <span className="h-5 rounded-full bg-line/50">
-                  <motion.span className="block h-full rounded-full" style={{background: i === 0 ? '#D2553E' : '#8a7f76'}} initial={{width: 0}} whileInView={{width: `${(it.n / 45) * 100}%`}} viewport={{once: true}} transition={{delay: i * 0.05, duration: 0.9}} />
+                  <motion.span className="block h-full rounded-full" style={{background: i === 0 ? '#B5432C' : '#8a7f76'}} initial={{width: 0}} whileInView={{width: `${(it.n / 45) * 100}%`}} viewport={{once: true}} transition={{delay: i * 0.05, duration: 0.9}} />
                 </span>
                 <b className="text-right">{it.n}</b>
               </motion.button>
@@ -277,7 +277,7 @@ function Voices() {
           </div>
         </div>
       </div>
-      <Modal open={!!issue} onClose={() => setIssue(null)} accent="#D2553E">
+      <Modal open={!!issue} onClose={() => setIssue(null)} accent="#B5432C">
         {issue && (
           <div className="p-8">
             <p className="text-sm text-muted">개선 의견 {issue.n}건</p>
