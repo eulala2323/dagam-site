@@ -3,6 +3,7 @@
 import {AnimatePresence, animate, motion, useInView, useMotionValue, useSpring, useTransform} from 'motion/react';
 import {useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
+import {ResponsiveContainer} from 'recharts';
 import {X} from 'lucide-react';
 
 /** 스크롤로 화면에 들어올 때 아래에서 떠오르는 블록 */
@@ -216,5 +217,16 @@ export function Lightbox({src, caption, onClose}: {src: string | null; caption?:
       )}
     </AnimatePresence>,
     document.body,
+  );
+}
+
+/** Mounts a Recharts chart only once it scrolls into view, so its draw-in animation is actually seen. */
+export function InViewChart({width = '100%', height = '100%', children}: {width?: string | number; height?: string | number; children: React.ReactElement}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useInView(ref, {once: true, amount: 0.3});
+  return (
+    <div ref={ref} style={{width, height}}>
+      {seen && <ResponsiveContainer width="100%" height="100%">{children}</ResponsiveContainer>}
+    </div>
   );
 }

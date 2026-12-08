@@ -3,7 +3,7 @@
 import {AnimatePresence, LayoutGroup, motion} from 'motion/react';
 import {useState} from 'react';
 import {Coffee, Scale, Users, Check, Minus, Sparkles, CalendarDays} from 'lucide-react';
-import {Bar, BarChart, CartesianGrid, LabelList, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis} from 'recharts';
+import {Bar, BarChart, CartesianGrid, LabelList, Legend, Tooltip, XAxis, YAxis} from 'recharts';
 import {TabList, Tab} from '@astryxdesign/core/TabList';
 import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
 import {Collapsible, CollapsibleGroup} from '@astryxdesign/core/Collapsible';
@@ -14,7 +14,7 @@ import {
   type OperationOption, type OptionId,
 } from '@/data/operation';
 import {PageEnter} from '@/components/transition';
-import {CountUp, Modal, Reveal, SectionHead, SplitText, TiltCard} from '@/components/ui';
+import {CountUp, Modal, Reveal, SectionHead, SplitText, TiltCard, InViewChart} from '@/components/ui';
 import {FlowDiagram} from '@/components/flow';
 import {Footer, SiteNav} from '@/components/site-nav';
 
@@ -387,7 +387,7 @@ function Timetable() {
         <Reveal>
           <div className="card-surface h-[380px] p-5">
             <p className="mb-2 text-sm font-semibold">한 달 회차</p>
-            <ResponsiveContainer width="100%" height="90%">
+            <InViewChart width="100%" height="90%">
               <BarChart data={TIMETABLE} margin={{top: 20, right: 10, left: -10, bottom: 0}} barCategoryGap="28%">
                 <CartesianGrid vertical={false} stroke="#e3dacd" />
                 <XAxis dataKey="name" tickLine={false} axisLine={false} fontSize={13} />
@@ -399,7 +399,7 @@ function Timetable() {
                   <LabelList dataKey={(d: unknown) => (d as {docent: number; lecturer: number}).docent + (d as {lecturer: number}).lecturer} position="top" fontSize={12} formatter={(v: unknown) => `${v}회`} />
                 </Bar>
               </BarChart>
-            </ResponsiveContainer>
+            </InViewChart>
           </div>
         </Reveal>
         <Reveal delay={0.1}>

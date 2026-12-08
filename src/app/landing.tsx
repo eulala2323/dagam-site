@@ -42,7 +42,7 @@ export function Landing() {
         </section>
 
         {/* ENTRY CARDS */}
-        <section className="section relative z-10 -mt-10 pb-20">
+        <section className="section relative z-10 pb-20 pt-6">
           <div className="grid gap-6 md:grid-cols-2">
             <Entry
               href="/operation"
@@ -154,27 +154,27 @@ function Entry({href, color, icon, kicker, title, body, chips, img}: {
   href: string; color: string; icon: React.ReactNode; kicker: string; title: string; body: string; chips: string[]; img: string;
 }) {
   return (
-    <Reveal>
-      <ZoomLink href={href} color={color} className="block" label={title}>
-        <TiltCard className="group relative overflow-hidden rounded-xl p-8 text-white md:p-10" style={{background: color}} max={7}>
+    <Reveal className="h-full">
+      <ZoomLink href={href} color={color} className="block h-full" label={title}>
+        <TiltCard className="group relative h-full overflow-hidden rounded-xl p-8 text-white md:p-10" style={{background: color}} max={7}>
           <motion.img
             src={img}
             alt=""
             className="absolute -right-12 -top-12 size-44 rounded-full object-cover opacity-90 transition duration-700 group-hover:scale-110 group-hover:rotate-12 max-md:hidden"
           />
-          <div className="relative" style={{transform: 'translateZ(40px)'}}>
+          <div className="relative flex h-full flex-col" style={{transform: 'translateZ(40px)'}}>
             <div className="flex items-center gap-3">
               <span aria-hidden>{icon}</span>
               <span className="text-sm text-white">{kicker}</span>
             </div>
             <h2 className="mt-10 text-4xl font-bold tracking-tight md:text-5xl">{title}</h2>
             <p className="mt-4 max-w-[19rem] text-[15px] leading-relaxed text-white">{body}</p>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mb-8 mt-6 flex flex-wrap gap-2">
               {chips.map((c) => (
                 <span key={c} className="rounded-md border border-white/50 px-3 py-1 text-xs">{c}</span>
               ))}
             </div>
-            <span className="mt-8 inline-flex items-center gap-2 border-b border-white pb-1 text-sm font-semibold">
+            <span className="mt-auto inline-flex w-fit items-center gap-2 border-b border-white pb-1 text-sm font-semibold">
               열어 보기 <ArrowUpRight size={16} aria-hidden className="transition group-hover:rotate-45" />
             </span>
           </div>

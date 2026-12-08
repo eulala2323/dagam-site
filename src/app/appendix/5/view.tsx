@@ -1,13 +1,14 @@
 'use client';
 
-import {AnimatePresence, motion} from 'motion/react';
-import {useMemo, useState} from 'react';
-import {Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis} from 'recharts';
+import {AnimatePresence, motion, useInView} from 'motion/react';
+import {useMemo, useRef, useState} from 'react';
+import {Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, LabelList, Tooltip, XAxis, YAxis} from 'recharts';
 import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
 import {AGES, BEFORE_AFTER, BOOKINGS, ISSUES, MEMORABLE, RESULT_KPIS, RETURN_RATE, SATISFACTION, SEMINARS, WANT_MORE, WEEKLY} from '@/data/results';
 import {AppendixShell} from '@/components/appendix-shell';
-import {CountUp, Modal, Reveal, SectionHead} from '@/components/ui';
+import {CountUp, Modal, Reveal, SectionHead, InViewChart} from '@/components/ui';
 
+const THEMES = ['마음', '잠', '기억', '돌봄'];
 const tip = {borderRadius: 12, border: '1px solid #e3dacd', fontSize: 13};
 
 export function Appendix5() {
@@ -41,7 +42,7 @@ function Kpis() {
       <Reveal className="mt-6">
         <div className="card-surface h-56 p-5">
           <p className="text-sm font-semibold">주별 운영 횟수 <span className="font-normal text-muted">부표 5-1 · 합계 454</span></p>
-          <ResponsiveContainer width="100%" height="85%">
+          <InViewChart width="100%" height="85%">
             <BarChart data={WEEKLY} margin={{top: 24, right: 0, left: -24, bottom: 0}}>
               <XAxis dataKey="week" tickLine={false} axisLine={false} fontSize={13} />
               <YAxis hide />
@@ -50,7 +51,7 @@ function Kpis() {
                 <LabelList dataKey="count" position="top" fontSize={13} formatter={(v: unknown) => `${v}회`} />
               </Bar>
             </BarChart>
-          </ResponsiveContainer>
+          </InViewChart>
         </div>
       </Reveal>
     </section>
@@ -99,6 +100,8 @@ function Change() {
 function Satisfaction() {
   const [mode, setMode] = useState<'pos' | 'avg'>('pos');
   const groups = ['이용과 운영', '감각 경험', '공간'];
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useInView(ref, {once: true, amount: 0.3});
   return (
     <section className="section py-20">
       <SectionHead num="02" eyebrow="부표 5-15 체크아웃 만족도(온라인 응답 430건)" title="10문항 모두 평균 4.38점 이상" desc="‘직원에게 쉽게 도움을 받을 수 있었다’가 가장 높고, 실내 환경이 가장 낮음" />
@@ -106,7 +109,7 @@ function Satisfaction() {
         <SegmentedControlItem value="pos" label="긍정 비율(4 ~ 5점)" />
         <SegmentedControlItem value="avg" label="평균 점수" />
       </SegmentedControl>
-      <div className="card-surface mt-6 space-y-6 p-6 md:p-8">
+      <div ref={ref} className="card-surface mt-6 space-y-6 p-6 md:p-8">
         {groups.map((g) => (
           <div key={g}>
             <p className="mb-2 text-xs font-semibold tracking-widest text-muted">{g}</p>
@@ -121,7 +124,7 @@ function Satisfaction() {
                     <div className="flex items-center gap-3">
                       <div className="h-6 flex-1 overflow-hidden rounded-full bg-line/60">
                         <motion.div className="h-full rounded-full" style={{background: top ? '#3A6E2C' : low ? '#B5432C' : '#2F78A8'}}
-                          initial={{width: 0}} animate={{width: `${w}%`}} transition={{type: 'spring', stiffness: 60, damping: 14, delay: i * 0.05}} />
+                          initial={{width: 0}} animate={{width: seen ? `${w}%` : 0}} transition={{type: 'spring', stiffness: 50, damping: 14, delay: seen ? 0.15 + groups.indexOf(g) * 0.25 + i * 0.08 : 0}} />
                       </div>
                       <motion.span key={mode + s.q} initial={{opacity: 0, y: 6}} animate={{opacity: 1, y: 0}} className="w-14 text-right text-sm font-bold">
                         {mode === 'pos' ? `${v}%` : v.toFixed(2)}
@@ -150,18 +153,18 @@ function Bookings() {
         {mods.map((x) => <SegmentedControlItem key={x} value={x} label={x} />)}
       </SegmentedControl>
       <div className="card-surface mt-6 p-4 md:p-6" style={{height: 120 + data.length * 34}}>
-        <ResponsiveContainer width="100%" height="100%">
+        <InViewChart width="100%" height="100%">
           <BarChart data={data} layout="vertical" margin={{left: 10, right: 50, top: 0, bottom: 0}}>
             <CartesianGrid horizontal={false} stroke="#e3dacd" />
             <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} fontSize={12} tickLine={false} axisLine={false} />
             <YAxis type="category" dataKey="name" width={170} fontSize={13} tickLine={false} axisLine={false} />
             <Tooltip contentStyle={tip} cursor={{fill: '#00000008'}} formatter={(v, _n, p) => [`${v}% (승인 ${(p.payload as {ok: number}).ok} / 정원 ${(p.payload as {cap: number}).cap})`, '승인 / 정원']} />
-            <Bar dataKey="rate" radius={[0, 6, 6, 0]} animationDuration={900} key={m}>
+            <Bar dataKey="rate" radius={[0, 6, 6, 0]} animationDuration={1400} animationEasing="ease-out" key={m}>
               {data.map((d) => <Cell key={d.name} fill={d.rate >= 80 ? '#3A6E2C' : d.rate >= 60 ? '#2F78A8' : '#B5432C'} />)}
               <LabelList dataKey="rate" position="right" fontSize={12} formatter={(v: unknown) => `${v}%`} />
             </Bar>
           </BarChart>
-        </ResponsiveContainer>
+        </InViewChart>
       </div>
       <p className="mt-2 text-xs text-muted">색 · 초록 80% 이상, 파랑 60 ~ 79%, 빨강 60% 미만. 정원 = 최종 시간표 회차 × 회차당 정원</p>
     </section>
@@ -176,7 +179,7 @@ function People() {
         <Reveal>
           <div className="card-surface h-72 p-5">
             <p className="text-sm font-semibold">연령대</p>
-            <ResponsiveContainer width="100%" height="88%">
+            <InViewChart width="100%" height="88%">
               <BarChart data={AGES} margin={{top: 22, left: -26, right: 0, bottom: 0}}>
                 <XAxis dataKey="age" fontSize={11} tickLine={false} axisLine={false} interval={0} />
                 <YAxis hide />
@@ -186,13 +189,13 @@ function People() {
                   <LabelList dataKey="n" position="top" fontSize={12} />
                 </Bar>
               </BarChart>
-            </ResponsiveContainer>
+            </InViewChart>
           </div>
         </Reveal>
         <Reveal delay={0.1}>
           <div className="card-surface h-72 p-5">
             <p className="text-sm font-semibold">다시 온 비율(온라인 체크인)</p>
-            <ResponsiveContainer width="100%" height="88%">
+            <InViewChart width="100%" height="88%">
               <AreaChart data={RETURN_RATE} margin={{top: 24, left: -20, right: 20, bottom: 0}}>
                 <defs>
                   <linearGradient id="rr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#2F78A8" stopOpacity={0.35} /><stop offset="100%" stopColor="#2F78A8" stopOpacity={0} /></linearGradient>
@@ -205,7 +208,7 @@ function People() {
                   <LabelList dataKey="rate" position="top" fontSize={12} formatter={(v: unknown) => `${v}%`} />
                 </Area>
               </AreaChart>
-            </ResponsiveContainer>
+            </InViewChart>
           </div>
         </Reveal>
         <Reveal delay={0.2}>
@@ -297,20 +300,43 @@ function Voices() {
 }
 
 function Seminars() {
+  const [sel, setSel] = useState<number | null>(null);
   return (
     <section className="section py-20">
       <SectionHead num="06" eyebrow="부표 5-8 웰니스 명사세미나 ‘계절과 떼루아 시리즈’" title="마음 · 잠 · 기억 · 돌봄" desc="다감테이블, 회당 35명, 무료" />
       <div className="grid gap-4 md:grid-cols-4">
         {SEMINARS.map((s, i) => (
           <Reveal key={s.who} delay={i * 0.08}>
-            <motion.div whileHover={{rotate: i % 2 ? 2 : -2, y: -8}} className="h-full rounded-xl bg-ink p-6 text-cream">
-              <p className="text-xs text-cream/80">{s.date}</p>
-              <p className="mt-6 text-xl font-bold leading-snug">{s.topic}</p>
-              <p className="mt-4 text-sm font-semibold text-[#F0A08C]">{s.who}</p>
-            </motion.div>
+            <motion.button layoutId={`sem-${i}`} onClick={() => setSel(i)} whileHover={{rotate: i % 2 ? 2 : -2, y: -8}} whileTap={{scale: 0.96}} className="flex h-full w-full flex-col rounded-xl bg-ink p-6 text-left text-cream">
+              <span className="flex w-full items-center justify-between text-xs text-cream/80"><span>{s.date}</span><span className="rounded border border-cream/40 px-1.5 py-0.5 text-cream">{THEMES[i]}</span></span>
+              <span className="mt-6 block text-xl font-bold leading-snug">{s.topic}</span>
+              <span className="mt-4 block text-sm font-semibold text-[#F0A08C]">{s.who}</span>
+              <span className="mt-auto block pt-6 text-xs text-cream/80">눌러서 자세히</span>
+            </motion.button>
           </Reveal>
         ))}
       </div>
+      <Modal open={sel !== null} onClose={() => setSel(null)} layoutId={sel !== null ? `sem-${sel}` : undefined} accent="#B3533F">
+        {sel !== null && (
+          <div className="p-7 pr-16 text-ink md:p-10 md:pr-20">
+            <p className="text-sm text-muted">웰니스 명사세미나 · 계절과 떼루아 시리즈 {sel + 1}회 · 주제 ‘{THEMES[sel]}’</p>
+            <h3 className="mt-3 text-2xl font-bold leading-snug md:text-3xl">{SEMINARS[sel].topic}</h3>
+            <p className="mt-2 text-lg font-semibold text-[#B3533F]">{SEMINARS[sel].who}</p>
+            <dl className="mt-6 grid grid-cols-[5rem_1fr] gap-x-4 gap-y-2 border-t border-line pt-5 text-[15px]">
+              <dt className="text-muted">일시</dt><dd>{SEMINARS[sel].date}</dd>
+              <dt className="text-muted">장소</dt><dd>다감테이블</dd>
+              <dt className="text-muted">정원</dt><dd>회당 35명(계획 30명), 무료</dd>
+              <dt className="text-muted">모집</dt><dd>정원 대비 승인 76%(다감몰입 · 명사세미나 합산)</dd>
+              <dt className="text-muted">반응</dt><dd>더 해 보고 싶은 프로그램 2위, 47%</dd>
+            </dl>
+            <div className="mt-6 flex gap-2">
+              {SEMINARS.map((_, j) => (
+                <button key={j} onClick={() => setSel(j)} className={`rounded-md px-3 py-1.5 text-sm ${j === sel ? 'bg-ink text-cream' : 'border border-line'}`}>{THEMES[j]}</button>
+              ))}
+            </div>
+          </div>
+        )}
+      </Modal>
     </section>
   );
 }

@@ -38,11 +38,17 @@ function Vision() {
             viewport={{once: true}}
             transition={{delay: i * 0.12, type: 'spring', stiffness: 120, damping: 16}}
             whileHover={{scale: 1.03}}
-            className="flex w-full flex-col items-center rounded-2xl px-6 py-4 text-center md:flex-row md:gap-6 md:text-left"
+            className="flex w-full flex-col items-center justify-center gap-1 rounded-2xl px-6 py-4 text-center"
             style={{maxWidth: `${50 + i * 10}%`, minWidth: 'min(100%, 320px)', background: i === 0 ? '#231F1E' : `hsl(${28 + i * 4} 35% ${92 - i * 3}%)`, color: i === 0 ? '#f5f0e8' : undefined}}
           >
-            <span className="shrink-0 text-xs font-semibold tracking-widest opacity-60 md:w-24">{v.k}</span>
-            <span className={i === 0 ? 'text-xl font-bold md:text-2xl' : 'text-[15px] md:text-base'}>{v.v}</span>
+            <span className="text-xs font-semibold opacity-70">{v.k}</span>
+            {i === 0 ? (
+              <span className="text-xl font-bold leading-snug md:text-2xl">
+                {v.v.split(', ').map((line, j, arr) => <span key={j} className="block">{line}{j < arr.length - 1 ? ',' : ''}</span>)}
+              </span>
+            ) : (
+              <span className="text-[15px] md:text-base">{v.v}</span>
+            )}
           </motion.div>
         ))}
       </div>

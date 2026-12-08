@@ -84,7 +84,18 @@ export function SiteNav({back, title, color = '#231F1E'}: {back?: string; title?
             </button>
             <div className="hidden items-center gap-1 px-1 sm:flex">
               {SEQUENCE.map((s, i) => (
-                <span key={s.href} title={s.label} className="h-1.5 rounded-full transition-all" style={{width: i === idx ? 18 : 6, background: i === idx ? color : '#cfc4b4'}} />
+                <button
+                  key={s.href}
+                  aria-label={`${s.label}(으)로 이동`}
+                  aria-current={i === idx ? 'page' : undefined}
+                  onClick={(e) => { if (i === idx) return; if (i < idx) zoomOut(s.href); else { const r = e.currentTarget.getBoundingClientRect(); zoomIn(s.href, {top: r.top, left: r.left, width: r.width, height: r.height}, color); } }}
+                  className="group relative grid h-8 place-items-center px-[3px]"
+                >
+                  <span className="block h-1.5 rounded-full transition-all group-hover:scale-y-150" style={{width: i === idx ? 18 : 6, background: i === idx ? color : '#a99c8c'}} />
+                  <span className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md bg-ink px-2.5 py-1.5 text-xs font-semibold text-cream opacity-0 shadow-lg transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    {s.label}
+                  </span>
+                </button>
               ))}
             </div>
             <button aria-label="다음 화면" onClick={() => go(1)} disabled={idx >= SEQUENCE.length - 1} className="grid size-8 place-items-center rounded-full transition hover:bg-line disabled:opacity-30">
